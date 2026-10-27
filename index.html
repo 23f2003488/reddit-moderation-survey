@@ -1815,7 +1815,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
         <!-- QUESTION 3: CONFIDENCE / TRUST IN EVALUATION -->
         <div class="dr-section task-trust-block" style="margin-top:20px;padding-top:16px;border-top:1.5px solid #e2e8f0;">
           <label class="q-lbl" style="text-align:center;font-size:14.5px;margin-bottom:4px;display:block;">
-            3. How confident are you in this assessment?
+            3. How confident are you in your choice?
           </label>
           <p class="q-sub" style="text-align:center;margin-bottom:12px;">Rate from 1 (Not confident at all) to 7 (Completely confident):</p>
           <div class="likert-bar" id="task-conf-likert">
@@ -2301,7 +2301,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
         <div style="font-size:12.5px;color:#475569;line-height:1.5;">
           1. <strong>Perceived Credibility:</strong> Which post appears more credible (Post A or B)?<br>
           2. <strong>Sharing Decision:</strong> Would you personally share your chosen post (Yes or Neither)?<br>
-          3. <strong>Confidence:</strong> How confident do you feel in your assessment (1 = Not confident to 7 = Completely confident)?
+          3. <strong>Confidence:</strong> How confident do you feel in your choice (1 = Not confident to 7 = Completely confident)?
         </div>
       </div>
     </div>
@@ -3043,7 +3043,7 @@ function nextTask() {
     return;
   }
   if (!currentConfidence) {
-    alert("Please answer Question 3: rate your confidence in this assessment (1 to 7).");
+    alert("Please answer Question 3: rate your confidence in your choice (1 to 7).");
     return;
   }
 
