@@ -173,12 +173,13 @@ body {
   gap: 10px;
   margin-top: 8px;
 }
-.domain-chip-grid .chip {
+.domain-chip-grid .chip { padding: 8px 12px; font-size: 13px; box-sizing: border-box; width: 100%;
   text-align: center;
   justify-content: center;
   display: flex;
   align-items: center;
-  padding: 11px 14px;
+} .cue-badge-legacy {
+  padding: 8px 12px;
   font-size: 13px;
   box-sizing: border-box;
   width: 100%;
@@ -357,7 +358,30 @@ body.step-3-active .container {
   display: inline-flex; align-items: center; gap: 6px;
   box-shadow: 0 1px 3px rgba(99, 102, 241, 0.08);
 }
-.guide-toggle-btn:hover { background: #e0e7ff; color: #3730a3; transform: translateY(-1px); }
+.guide-toggle-btn:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #3730a3;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+}
+.guide-help-icon {
+  background: #4f46e5;
+  color: #ffffff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  transition: all 0.18s ease;
+}
+.guide-toggle-btn:hover .guide-help-icon {
+  background: #ffffff;
+  color: #4f46e5;
+}
 
 
 .modal-overlay {
@@ -367,8 +391,8 @@ body.step-3-active .container {
 }
 .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
 .modal-card {
-  background: #ffffff; border-radius: var(--radius-lg); max-width: 540px; width: 100%;
-  padding: 24px; box-shadow: 0 20px 30px -5px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+  background: #ffffff; border-radius: var(--radius-lg); max-width: 820px; width: 95vw; box-sizing: border-box;
+  padding: 22px 24px; box-shadow: 0 20px 30px -5px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; overflow-x: hidden;
   border: 2px solid #c7d2fe;
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 12px; }
@@ -403,7 +427,7 @@ body.step-3-active .container {
 /* DCE PAIRWISE COMPARISON (DESKTOP: SIDE-BY-SIDE | MOBILE: CLEAN VERTICAL STACK) */
 .dce-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
   margin-bottom: 20px;
 }
@@ -562,9 +586,70 @@ body.step-3-active .container {
   text-transform: uppercase;
 }
 
-.cue-stack { display: flex; flex-direction: column; gap: 9px; }
+.cue-stack { display: flex; flex-direction: column; gap: 8px; }
 .cue-badge {
-  padding: 11px 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 1.4;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.cue-badge.cue-absent, .cue-absent {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid #cbd5e1;
+  font-size: 12px;
+}
+.cue-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.cue-status-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cue-status-tag.tag-true, .verdict-tag-true {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.cue-status-tag.tag-false, .verdict-tag-false {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.cue-status-tag.tag-none {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+}
+/* OLD CUE BADGES SUPERCEDED */
+/* OLD CUE BADGES SUPERCEDED */
+.cue-badge {
+} .cue-badge-legacy {
+  padding: 8px 12px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 700;
@@ -647,7 +732,7 @@ body.step-3-active .container {
 }
 .cue-guide-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin: 18px 0 24px 0;
 }
@@ -660,6 +745,9 @@ body.step-3-active .container {
   border-radius: 12px;
   padding: 16px 18px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .cpc-header {
   display: flex;
@@ -717,11 +805,54 @@ body.step-3-active .container {
 .iri-text strong { color: #1e1b4b; font-size: 14px; display: block; margin-bottom: 3px; }
 .iri-text span { font-size: 13px; color: #475569; line-height: 1.5; }
 
-.rc-footer { display: flex; gap: 14px; font-size: 11.5px; color: #475569; font-weight: 700; padding-top: 10px; border-top: 1.5px solid rgba(203, 213, 225, 0.7); }
+.rc-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+}
+.rc-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  white-space: nowrap;
+}
+.rc-footer > span:last-child {
+  color: #475569;
+  font-weight: 700;
+  font-size: 12.5px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+}
+@media (max-width: 520px) {
+  .rc-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .rc-footer > span {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+}
 
 .choice-action-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   margin: 14px 0 20px 0;
 }
@@ -750,6 +881,44 @@ body.step-3-active .container {
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  outline: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-tap-highlight-color: transparent !important;
+  user-select: none;
+  box-sizing: border-box;
+}
+.btn-share-opt:focus,
+.btn-share-opt:focus-visible,
+.btn-share-opt:active {
+  outline: none !important;
+}
+.btn-share-opt:hover {
+  border-color: #818cf8;
+  background: #f8faff;
+  color: #1e1b4b;
+}
+.btn-share-opt.selected,
+.btn-share-opt#btn-share-yes.selected,
+.btn-share-opt#btn-share-no.selected {
+  background: #eef2ff !important;
+  border-color: #4f46e5 !important;
+  color: #312e81 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22) !important;
+  transform: none !important;
+}
+.btn-share-opt-old {
+  background: #ffffff;
+  color: #334155;
+  border: 2px solid #cbd5e1;
+  border-radius: var(--radius-pill);
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
@@ -757,17 +926,17 @@ body.step-3-active .container {
   -webkit-tap-highlight-color: transparent !important;
   user-select: none;
 }
-.btn-share-opt:hover {
+.btn-share-opt-old:hover {
   border-color: #94a3b8;
   transform: translateY(-1px);
 }
-.btn-share-opt.selected {
+.btn-share-opt-superseded.selected {
   background: #f0fdf4;
   border-color: #10b981;
   color: #065f46;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
 }
-.btn-share-opt#btn-share-no.selected {
+.btn-share-opt-superseded#btn-share-no.selected {
   background: #fef2f2;
   border-color: #ef4444;
   color: #991b1b;
@@ -1198,7 +1367,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
           <div style="font-size:11.5px;font-weight:800;color:#4f46e5;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">Academic Research Study</div>
           <h2 style="font-size:18.5px;font-weight:800;color:#1e1b4b;margin-bottom:4px;">DoMS &bull; IIT Madras</h2>
           <p style="font-size:13.5px;color:#334155;line-height:1.55;">
-            Welcome! This study investigates how readers assess news, commentary, and moderation signals across social feeds like <strong>Reddit</strong>. Your participation is completely anonymous and takes only <strong>5 to 6 minutes</strong>.
+            Welcome! This study investigates how readers assess news, commentary, and moderation signals across social feeds like <strong>Reddit</strong>. Your participation is completely anonymous and takes only <strong>7 to 8 minutes</strong>.
           </p>
         </div>
       </div>
@@ -1284,12 +1453,12 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
         </div>
       </div>
 
-      <button type="button" class="btn-next" onclick="validateStep1()">Proceed to Step 2 &rarr;</button>
+      <button type="button" class="btn-next" onclick="validateStep1()">Proceed to Study Overview &amp; Guide &rarr;</button>
     </div>
   </div>
 
-  <!-- ==================== STEP 2: QUICK THINKING STYLE (CRT-2 NON-MATH) ==================== -->
-  <div class="view-pane" id="pane-2">
+  <!-- DEPRECATED STEP 2 REMOVED -->
+  <div class="view-pane" id="pane-2-deprecated" style="display:none !important;">
     <div class="card">
       <div class="card-header">
         <div class="card-title">
@@ -1329,7 +1498,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
       </div>
 
       <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:20px;gap:12px;">
-        <button type="button" class="btn-next" onclick="validateStep2()">Continue to Study Overview &amp; Guide &rarr;</button>
+        <button type="button" class="btn-next" onclick="validateStep2()">Continue to Section 3: Study Guide &amp; Tasks &rarr;</button>
       </div>
     </div>
   </div>
@@ -1351,10 +1520,13 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
           In the next section, you will view <strong>8 pairs of social media posts</strong> (Post A and Post B) modeled after real discussions on platforms like <strong>Reddit</strong> across Health, Finance, Technology, and Public Safety.
         </p>
         <p style="margin-top:8px;">
-          As on actual social media platforms, each post contains a headline, brief text, and standard platform features&mdash;such as automated moderation labels, external fact-check reviews, community context notes, and reader engagement counts.
+          As on actual social media platforms, each post contains a headline, brief text, and standard platform features&mdash;such as automated moderation labels, external fact-check reviews, community context notes, and reader engagement statistics.
         </p>
         <div style="margin-top:10px;background:rgba(79,70,229,0.06);border-left:3.5px solid #4f46e5;padding:10px 14px;border-radius:8px;font-size:13.5px;color:#1e1b4b;line-height:1.5;">
-          ⚖️ <strong>No Right or Wrong Answers:</strong> In online environments, readers encounter varied and sometimes conflicting details. Different people naturally prioritize different aspects of a post. We are interested in your genuine personal judgment as you would browse normally.
+          In online environments, readers encounter varied and sometimes conflicting details. Different people naturally prioritize different aspects of a post. We are interested in your genuine personal judgment as you would browse normally.
+        </div>
+        <div style="margin-top:12px;background:#fffbeb;border:1.5px solid #fde68a;border-left:4.5px solid #d97706;padding:12px 16px;border-radius:10px;font-size:13px;color:#92400e;line-height:1.55;">
+          <strong>⚠️ Note for Participants:</strong> This study investigates how readers personally interpret and weigh information on social feeds. We are interested in your genuine thinking and personal choices. Please <strong>do NOT search the web or consult AI tools (such as ChatGPT)</strong>&mdash;there is no need for external lookups. Please make every choice based purely on your own personal judgment.
         </div>
       </div>
 
@@ -1371,12 +1543,12 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
               <span>1. Automated AI Moderation Flair</span>
             </div>
             <div class="cpc-example-box">
-              <span class="reddit-post-flair flair-low-risk">🤖 AI Automated Check: Low Risk &bull; <strong>Likely Accurate (55% Conf.)</strong></span>
-              <span class="reddit-post-flair flair-med-risk">🤖 AI Automated Check: Moderate Risk &bull; <strong>Review Caution (72% Conf.)</strong></span>
-              <span class="reddit-post-flair flair-high-risk">🤖 AI Automated Check: High Risk &bull; <strong>Flagged Misleading (94% Conf.)</strong></span>
+              <span class="reddit-post-flair flair-low-risk">🤖 AI Automated Check: <strong>Likely Accurate (92% Conf.)</strong></span>
+
+              <span class="reddit-post-flair flair-high-risk">🤖 AI Automated Check: <strong>Flagged Misleading (56% Conf.)</strong></span>
             </div>
             <div class="cpc-desc">
-              An automated algorithmic check displayed as a flair badge on the post title, showing an automated assessment and confidence level.
+              An automated algorithmic check displayed as a flair badge on the post title, showing an automated assessment (Likely Accurate vs. Flagged Misleading) and confidence score.
             </div>
           </div>
 
@@ -1387,8 +1559,14 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
               <span>2. Independent Fact-Check Badge</span>
             </div>
             <div class="cpc-example-box">
-              <div class="cue-badge cue-fc-yes" style="font-size:12px;padding:8px 10px;">🛡️ <strong>Independent Fact-Check (Snopes / BOOM):</strong> Verified Accurate</div>
-              <div class="cue-badge cue-absent" style="font-size:12px;padding:8px 10px;">🛡️ <strong>Independent Fact-Check:</strong> None on record</div>
+              <div class="cue-badge">
+                <span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (Snopes)</span>
+                <span class="cue-status-tag tag-true">✓ Verified Accurate</span>
+              </div>
+              <div class="cue-badge cue-absent">
+                <span class="cue-source" style="color:#64748b;">🛡️ <strong>Independent Fact-Check</strong></span>
+                <span class="cue-status-tag tag-none">None on record</span>
+              </div>
             </div>
             <div class="cpc-desc">
               A review badge indicating whether an external third-party fact-checking organization has verified or reviewed the claim.
@@ -1402,14 +1580,21 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
               <span>3. Community Context Note</span>
             </div>
             <div class="cpc-example-box">
-              <div class="cn-box" style="padding:8px 10px;">
-                <div class="cn-header">👥 Community Note &bull; Rated helpful by readers</div>
-                <div class="cn-body" style="font-size:11.5px;">&ldquo;Clinical safety trials confirmed the policy is active and verified by official health registries.&rdquo;</div>
+              <div class="cue-badge">
+                <span class="cue-source">👥 <strong>Community Note</strong> (r/science)</span>
+                <span class="cue-status-tag tag-true">✓ Verified True</span>
               </div>
-              <div class="cue-badge cue-absent" style="font-size:12px;padding:8px 10px;">👥 <strong>Community Note:</strong> No notes submitted</div>
+              <div style="display:none;" class="cn-box-legacy">
+                <div class="cn-header">👥 Community Note &bull; Rated helpful by readers</div>
+                <div class="cn-body" style="font-size:11.5px;">Context notes contributed and verified by members of <strong>r/science, r/medicine</strong></div>
+              </div>
+              <div class="cue-badge cue-absent">
+                <span class="cue-source" style="color:#64748b;">👥 <strong>Community Note</strong></span>
+                <span class="cue-status-tag tag-none">No notes submitted</span>
+              </div>
             </div>
             <div class="cpc-desc">
-              A crowdsourced context note submitted and rated by community members to provide additional background or nuances.
+              A crowdsourced context note contributed and verified by members of specialized Reddit communities.
             </div>
           </div>
 
@@ -1420,19 +1605,29 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
               <span>4. Reader Engagement (Upvotes &amp; Comments)</span>
             </div>
             <div class="cpc-example-box">
-              <div style="display:flex;gap:12px;font-size:12.5px;font-weight:700;color:#059669;padding:6px 8px;background:#ecfdf5;border-radius:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#0f172a;flex-wrap:wrap;gap:6px;">
+                <span>▲ 10.4k upvotes</span>
+                <span>💬 640 comments</span>
+                <span style="color:#059669;font-size:11.5px;font-weight:700;background:#ecfdf5;padding:2px 8px;border-radius:4px;">High Activity</span>
+              </div>
+              <div style="display:none;" class="old-stat-box">
                 <span>▲ 10.4k upvotes</span>
                 <span>💬 640 comments</span>
                 <span style="color:#047857;font-size:11.5px;font-weight:600;">(High Activity)</span>
               </div>
-              <div style="display:flex;gap:12px;font-size:12.5px;font-weight:700;color:#64748b;padding:6px 8px;background:#f1f5f9;border-radius:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#0f172a;flex-wrap:wrap;gap:6px;">
+                <span>▲ 38 upvotes</span>
+                <span>💬 5 comments</span>
+                <span style="color:#64748b;font-size:11.5px;font-weight:700;background:#f1f5f9;padding:2px 8px;border-radius:4px;">Low Activity</span>
+              </div>
+              <div style="display:none;" class="old-stat-box-2">
                 <span>▲ 38 upvotes</span>
                 <span>💬 5 comments</span>
                 <span style="color:#64748b;font-size:11.5px;font-weight:600;">(Low Activity)</span>
               </div>
             </div>
             <div class="cpc-desc">
-              Counts indicating the level of community discussion and interaction on the post.
+              Statistics indicating the level of community discussion and interaction on the post.
             </div>
           </div>
         </div>
@@ -1460,7 +1655,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
             <div class="iri-num">3</div>
             <div class="iri-text">
               <strong>Question 3: Confidence Rating</strong>
-              <span>Indicate how confident you feel in your credibility assessment on a scale from 1 (Not confident at all) to 7 (Completely confident).</span>
+              <span>Indicate how confident you feel in your choice on a scale from 1 (Not confident at all) to 7 (Completely confident).</span>
             </div>
           </div>
         </div>
@@ -1483,7 +1678,10 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
           <p>Imagine both of these posts appeared in your social media feed. Review the two posts and answer the three questions below based on your personal judgment.</p>
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="guide-toggle-btn" onclick="toggleCuesModal()">📖 Post Elements Guide</button>
+          <button type="button" class="guide-toggle-btn" onclick="toggleCuesModal()" title="Click to view explanation of post elements and moderation signals">
+            <span class="guide-help-icon">?</span>
+            <span>Need Help? Post Elements Guide</span>
+          </button>
         </div>
       </div>
 
@@ -1506,7 +1704,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
 
             <!-- Authentic Reddit Post Flair (Directly on Title) -->
             <div>
-              <span class="reddit-post-flair" id="flair-a">🤖 AI Flag: 92% Conf. (Misleading)</span>
+              <span class="reddit-post-flair" id="flair-a">🤖 AI Automated Check: <strong>Flagged Misleading (92% Conf.)</strong></span>
             </div>
 
             <!-- Post Headline / Title -->
@@ -1551,7 +1749,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
 
             <!-- Authentic Reddit Post Flair (Directly on Title) -->
             <div>
-              <span class="reddit-post-flair" id="flair-b">🤖 AI Flag: 85% Conf. (Misleading)</span>
+              <span class="reddit-post-flair" id="flair-b">🤖 AI Automated Check: <strong>Flagged Misleading (92% Conf.)</strong></span>
             </div>
 
             <!-- Post Headline / Title -->
@@ -1643,8 +1841,54 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
     </div>
   </div>
 
-  <!-- ==================== STEP 4: STUDY FEEDBACK & DEBRIEFING ==================== -->
-  <div class="view-pane" id="pane-4">
+  <!-- ==================== SECTION 3: QUICK REFLECTION CHECK (CRT-2) ==================== -->
+  <div class="view-pane" id="pane-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <h2>Section 3: Quick Reflection Check</h2>
+          <p>Three quick questions to conclude your survey. Take a moment, read carefully, and pick your answer.</p>
+        </div>
+      </div>
+
+      <!-- CRT Question 1: The Race -->
+      <div class="q-block">
+        <label class="q-lbl">1. If you are running a race and you overtake the person in second place, what place are you in now?</label>
+        <div class="chip-group" data-qid="crt_race">
+          <div class="chip" onclick="selChip(this)">1st place (First)</div>
+          <div class="chip" onclick="selChip(this)">2nd place (Second)</div>
+          <div class="chip" onclick="selChip(this)">3rd place (Third)</div>
+        </div>
+      </div>
+
+      <!-- CRT Question 2: The Farmer's Sheep -->
+      <div class="q-block">
+        <label class="q-lbl">2. A farmer has 15 sheep, and all except 8 of them died. How many sheep are still alive?</label>
+        <div class="chip-group" data-qid="crt_sheep">
+          <div class="chip" onclick="selChip(this)">7 sheep</div>
+          <div class="chip" onclick="selChip(this)">8 sheep</div>
+          <div class="chip" onclick="selChip(this)">0 sheep</div>
+        </div>
+      </div>
+
+      <!-- CRT Question 3: The Daughters -->
+      <div class="q-block">
+        <label class="q-lbl">3. Emily's father has three daughters. The first two are named April and May. What is the third daughter's name?</label>
+        <div class="chip-group" data-qid="crt_name">
+          <div class="chip" onclick="selChip(this)">June</div>
+          <div class="chip" onclick="selChip(this)">Emily</div>
+          <div class="chip" onclick="selChip(this)">August</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:24px;gap:12px;">
+        <button type="button" class="btn-next" id="btn-submit-pilot" onclick="submitPilotSurvey()">Submit Survey Responses &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 4: STUDY FEEDBACK (REMOVED FROM ACTIVE FLOW) ==================== -->
+  <div class="view-pane" id="pane-4" style="display:none !important;">
     <div class="card">
       <div class="card-header">
         <div class="card-title">
@@ -1718,7 +1962,7 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
           <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" value="ai_conf"> <span>AI Confidence Badge (%)</span></div>
           <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" value="fact_check"> <span>Independent Fact-Checker tag</span></div>
           <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" value="community_notes"> <span>Community Notes label</span></div>
-          <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" value="upvotes"> <span>Reddit Upvote &amp; Comment count</span></div>
+          <div class="chk-item" onclick="toggleChk(this)"><input type="checkbox" value="upvotes"> <span>Reddit Upvote &amp; Comment statistics</span></div>
         </div>
       </div>
 
@@ -1734,13 +1978,137 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
     </div>
   </div>
 
-  <!-- ==================== STEP 5: SUBMITTED (HEARTWARMING COMPLETION) ==================== -->
+  <!-- ==================== STEP 5: SUBMITTED (FORMAL ACADEMIC COMPLETION) ==================== -->
   <div class="view-pane" id="pane-5">
-    <div class="card thankyou-card">
+    <div class="card" style="text-align: left; max-width: 680px; margin: 0 auto; padding: 32px 36px; border: 1.5px solid #cbd5e1; border-radius: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); background: #ffffff;">
+      
+      <!-- INSTITUTIONAL EMBLEM & HEADER -->
+      <div style="display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 22px;">
+        <div style="width: 48px; height: 48px; border-radius: 10px; background: #1e1b4b; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0; letter-spacing: 0.5px;">
+          IITM
+        </div>
+
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: #4338ca; text-transform: uppercase; letter-spacing: 0.8px;">Department of Management Studies</div>
+          <div style="font-size: 16px; font-weight: 800; color: #0f172a;">Indian Institute of Technology Madras</div>
+        </div>
+      </div>
+
+      <!-- SUCCESS CONFIRMATION BADGE -->
+      <div style="display: flex; align-items: center; gap: 12px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 14px 16px; margin-bottom: 22px;">
+        <span style="font-size: 24px; line-height: 1;">✅</span>
+
+        <div>
+          <div style="font-size: 14px; font-weight: 800; color: #166534;">Survey Response Successfully Recorded</div>
+          <div style="font-size: 12px; color: #15803d;" id="sync-status">All decisions, credibility ratings, and reflection checks have been securely archived.</div>
+        </div>
+      </div>
+
+      <!-- SINCERE RESEARCH GRATITUDE -->
+      <h2 style="font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">
+        Thank You for Your Participation
+      </h2>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-bottom: 22px;">
+        Thank you for contributing to this research study on information credibility and moderation signals on social feeds. Your responses have been safely saved to the IIT Madras research database and will be analyzed in aggregate for academic research.
+      </p>
+
+      <!-- PROLIFIC COMPLETION & REDIRECT BOX -->
+      <div id="prolific-completion-box" style="background: #ecfdf5; border: 2px solid #059669; border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+          <div style="font-size: 11.5px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.8px; display: flex; align-items: center; gap: 6px;">
+            <span>🇬🇧</span> Prolific Participant Completion
+          </div>
+          <span style="background: #059669; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px;">Completion Code: C1OECDK8</span>
+        </div>
+
+        <div style="font-size: 13.5px; color: #064e3b; margin-bottom: 14px; line-height: 1.5;">
+          Click the button below to return to Prolific and finalize your submission credit, or copy the completion code manually:
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px;">
+          <a href="https://app.prolific.com/submissions/complete?cc=C1OECDK8" id="btn-prolific-redirect" class="btn-next" style="width: auto; padding: 12px 24px; font-size: 14px; font-weight: 800; background: #059669; text-decoration: none; color: #ffffff; display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
+            <span>✅</span> Complete Submission on Prolific &rarr;
+          </a>
+
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; border: 1.5px solid #a7f3d0; padding: 8px 14px; border-radius: 8px;">
+            <span style="font-size: 12px; color: #065f46; font-weight: 700;">Code:</span>
+            <code style="font-size: 15px; font-weight: 800; color: #047857; letter-spacing: 1px;" id="prolific-code-display">C1OECDK8</code>
+            <button type="button" onclick="copyProlificCode()" style="background: #e0f2fe; border: 1px solid #7dd3fc; color: #0284c7; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
+              📋 Copy
+            </button>
+          </div>
+        </div>
+
+        <div id="prolific-auto-redirect-status" style="font-size: 12.5px; color: #047857; font-weight: 600; display: none;">
+          ⏱️ Auto-redirecting to Prolific in <span id="prolific-countdown-sec" style="font-weight: 800;">4</span> seconds...
+        </div>
+        <div id="prolific-copy-msg" style="display: none; font-size: 12px; color: #059669; font-weight: 700; margin-top: 6px;">
+          ✓ Prolific code C1OECDK8 copied to clipboard!
+        </div>
+      </div>
+
+      <!-- PARTICIPANT VERIFICATION RECORD -->
+      <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px;">
+        <div style="font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <span>Participant Completion Record</span>
+          <span style="background: #e2e8f0; color: #0f172a; padding: 2px 8px; border-radius: 4px; font-weight: 700;">Verified Submission</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 12.5px; margin-bottom: 16px;">
+  
+          <div>
+            <span style="color: #64748b; font-size: 11.5px; display: block;">Session / Prolific PID:</span>
+            <code style="font-size: 13px; font-weight: 800; color: #1e1b4b; background: #ffffff; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 4px; display: inline-block; margin-top: 3px;" id="final-session-id">Loading...</code>
+          </div>
+  
+          <div>
+            <span style="color: #64748b; font-size: 11.5px; display: block;">Assigned Cohort:</span>
+            <strong style="color: #0f172a; display: block; margin-top: 4px;" id="final-block-display">Block Assigned (8 Tasks)</strong>
+          </div>
+  
+          <div>
+            <span style="color: #64748b; font-size: 11.5px; display: block;">Total Completion Time:</span>
+            <strong style="color: #0f172a; display: block; margin-top: 4px;" id="final-duration-display">Calculating...</strong>
+          </div>
+  
+          <div>
+            <span style="color: #64748b; font-size: 11.5px; display: block;">Task Decisions Logged:</span>
+            <strong style="color: #166534; display: block; margin-top: 4px;">✓ 8 of 8 Tasks Evaluated</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn-next" style="width: auto; padding: 8px 18px; font-size: 12.5px; background: #059669;" onclick="downloadDataJson()">
+            💾 Download Response (.JSON)
+          </button>
+          <button type="button" class="btn-next" style="width: auto; padding: 8px 18px; font-size: 12.5px; background: #4f46e5;" onclick="copySessionId()">
+            📋 Copy Verification Code
+          </button>
+          <span id="copy-msg" style="display: none; font-size: 12px; color: #166534; font-weight: 700;">✓ Verification code copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- ETHICAL DEBRIEFING & CONTACT INFORMATION -->
+      <div style="font-size: 12px; color: #64748b; line-height: 1.6; border-top: 1px solid #e2e8f0; padding-top: 18px;">
+        <div style="font-weight: 700; color: #334155; margin-bottom: 4px;">Academic Research Contact &amp; Confidentiality:</div>
+        <p style="margin-bottom: 8px;">
+          All data collected is strictly confidential, anonymized, and analyzed in aggregate form for doctoral research at the Department of Management Studies, IIT Madras. No personally identifying information is stored or shared.
+        </p>
+        <p>
+          For questions regarding this study, please contact:<br>
+          <strong>Research Scholar:</strong> Priyanshu &bull; <strong>Faculty Supervisor:</strong> Prof. Nargis Pervin<br>
+          <em>Department of Management Studies (DoMS), Indian Institute of Technology Madras, Chennai &ndash; 600036</em>
+        </p>
+      </div>
+
+    </div>
+  </div>
+  <div class="view-pane" id="pane-5">
+    <div class="card thankyou-card" style="display:none !important;">
       
       <!-- TOP CELEBRATION ICON & TITLE -->
       <div class="celebrate-icon">🎉 🥳 ✨</div>
-      <div class="sync-status-pill" id="sync-status">
+      <div class="sync-status-pill" id="sync-status-old">
         <span>📡</span> Recording response to IIT Madras research database...
       </div>
       <h2 class="thankyou-title">
@@ -1818,9 +2186,9 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
 
 <!-- INSTRUCTIONS & CUES GUIDE MODAL (ACCESSIBLE DURING TASKS) -->
 <div class="modal-overlay" id="cues-modal" onclick="if(event.target===this) toggleCuesModal()">
-  <div class="modal-card" style="max-width:760px;max-height:88vh;overflow-y:auto;">
+  <div class="modal-card" style="max-width:820px;width:95vw;max-height:88vh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;">
     <div class="modal-header">
-      <h3 style="display:flex;align-items:center;gap:8px;">📖 Post Elements Reference Guide</h3>
+      <h3 style="display:flex;align-items:center;gap:8px;">❓ Post Elements Help &amp; Reference Guide</h3>
       <button type="button" class="modal-close" onclick="toggleCuesModal()">&times;</button>
     </div>
     <div class="modal-body" style="padding-top:10px;">
@@ -1836,12 +2204,14 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
             <span>1. Automated AI Moderation Flair</span>
           </div>
           <div class="cpc-example-box">
-            <span class="reddit-post-flair flair-low-risk">🤖 AI Automated Check: Low Risk &bull; <strong>Likely Accurate (55% Conf.)</strong></span>
-            <span class="reddit-post-flair flair-med-risk">🤖 AI Automated Check: Moderate Risk &bull; <strong>Review Caution (72% Conf.)</strong></span>
-            <span class="reddit-post-flair flair-high-risk">🤖 AI Automated Check: High Risk &bull; <strong>Flagged Misleading (94% Conf.)</strong></span>
+            <span class="reddit-post-flair flair-low-risk">🤖 AI Automated Check: <strong>Likely Accurate (92% Conf.)</strong></span>
+            <span class="reddit-post-flair flair-high-risk">🤖 AI Automated Check: <strong>Flagged Misleading (56% Conf.)</strong></span>
+
+
+
           </div>
           <div class="cpc-desc">
-            An automated algorithmic check displayed as a flair badge on the post title, showing an automated assessment and confidence level.
+            An automated algorithmic check displayed as a flair badge on the post title, showing an automated assessment (Likely Accurate vs. Flagged Misleading) and confidence score.
           </div>
         </div>
 
@@ -1852,8 +2222,14 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
             <span>2. Independent Fact-Check Badge</span>
           </div>
           <div class="cpc-example-box">
-            <div class="cue-badge cue-fc-yes" style="font-size:12px;padding:8px 10px;">🛡️ <strong>Independent Fact-Check (Snopes / BOOM):</strong> Verified Accurate</div>
-            <div class="cue-badge cue-absent" style="font-size:12px;padding:8px 10px;">🛡️ <strong>Independent Fact-Check:</strong> None on record</div>
+            <div class="cue-badge">
+              <span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (Snopes)</span>
+              <span class="cue-status-tag tag-true">✓ Verified Accurate</span>
+            </div>
+            <div class="cue-badge cue-absent">
+              <span class="cue-source" style="color:#64748b;">🛡️ <strong>Independent Fact-Check</strong></span>
+              <span class="cue-status-tag tag-none">None on record</span>
+            </div>
           </div>
           <div class="cpc-desc">
             A review badge indicating whether an external third-party fact-checking organization has verified or reviewed the claim.
@@ -1867,14 +2243,21 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
             <span>3. Community Context Note</span>
           </div>
           <div class="cpc-example-box">
-            <div class="cn-box" style="padding:8px 10px;">
-              <div class="cn-header">👥 Community Note &bull; Rated helpful by readers</div>
-              <div class="cn-body" style="font-size:11.5px;">&ldquo;Clinical safety trials confirmed the policy is active and verified by official health registries.&rdquo;</div>
+            <div class="cue-badge">
+              <span class="cue-source">👥 <strong>Community Note</strong> (r/science)</span>
+              <span class="cue-status-tag tag-true">✓ Verified True</span>
             </div>
-            <div class="cue-badge cue-absent" style="font-size:12px;padding:8px 10px;">👥 <strong>Community Note:</strong> No notes submitted</div>
+            <div style="display:none;" class="cn-box-legacy-modal">
+              <div class="cn-header">👥 Community Note &bull; Rated helpful by readers</div>
+              <div class="cn-body" style="font-size:11.5px;">Context notes contributed and verified by members of <strong>r/science, r/medicine</strong></div>
+            </div>
+            <div class="cue-badge cue-absent">
+              <span class="cue-source" style="color:#64748b;">👥 <strong>Community Note</strong></span>
+              <span class="cue-status-tag tag-none">No notes submitted</span>
+            </div>
           </div>
           <div class="cpc-desc">
-            A crowdsourced context note submitted and rated by community members to provide additional background or nuances.
+            A crowdsourced context note contributed and verified by members of specialized Reddit communities.
           </div>
         </div>
 
@@ -1885,19 +2268,29 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
             <span>4. Reader Engagement (Upvotes &amp; Comments)</span>
           </div>
           <div class="cpc-example-box">
-            <div style="display:flex;gap:10px;font-size:12px;font-weight:700;color:#059669;padding:6px 8px;background:#ecfdf5;border-radius:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#0f172a;flex-wrap:wrap;gap:6px;">
+              <span>▲ 10.4k upvotes</span>
+              <span>💬 640 comments</span>
+              <span style="color:#059669;font-size:11.5px;font-weight:700;background:#ecfdf5;padding:2px 8px;border-radius:4px;">High Activity</span>
+            </div>
+            <div style="display:none;" class="old-modal-stat-1">
               <span>▲ 10.4k upvotes</span>
               <span>💬 640 comments</span>
               <span style="color:#047857;font-size:11px;">(High Activity)</span>
             </div>
-            <div style="display:flex;gap:10px;font-size:12px;font-weight:700;color:#64748b;padding:6px 8px;background:#f1f5f9;border-radius:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#0f172a;flex-wrap:wrap;gap:6px;">
+              <span>▲ 38 upvotes</span>
+              <span>💬 5 comments</span>
+              <span style="color:#64748b;font-size:11.5px;font-weight:700;background:#f1f5f9;padding:2px 8px;border-radius:4px;">Low Activity</span>
+            </div>
+            <div style="display:none;" class="old-modal-stat-2">
               <span>▲ 38 upvotes</span>
               <span>💬 5 comments</span>
               <span style="color:#64748b;font-size:11px;">(Low Activity)</span>
             </div>
           </div>
           <div class="cpc-desc">
-            Counts indicating the level of community discussion and interaction on the post.
+            Statistics indicating the level of community discussion and interaction on the post.
           </div>
         </div>
       </div>
@@ -1925,8 +2318,55 @@ textarea.f-input:focus { background: #fff; border-color: #6366f1; box-shadow: 0 
 const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwchygP88wYbld_KrCwyL3DCNlNdFLDwu8baXymtCYimCAorQr0pXq2NSmEQsdR1u7E/exec";
 
 // RAW DATA INJECTED
-const CLAIMS = {"H1": {"title": "Scientists in Japan developed an antibody drug that triggers the human body to regrow new teeth by blocking a single protein.", "body": "A research team led by Kyoto University discovered that the USAG-1 protein acts as a natural brake preventing tooth buds from growing, and has officially initiated human clinical trials (TRG-035).", "sub": "r/health", "icon": "🦷", "fc_source": "Snopes Fact Check", "fc_verdict": "Verified Accurate", "cn_text": "Kitano Hospital and Kyoto University initiated Phase-1 human clinical trials in 2024 after successful tooth bud regrowth in animal studies."}, "H2": {"title": "All Indian citizens aged 70 and above are now eligible for ₹5 lakh free annual health insurance under Ayushman Bharat, even if wealthy.", "body": "Under the new Ayushman Vaya Vandana Card rollout, every senior citizen aged 70+ can avail cashless hospitalization up to ₹5 lakh per year with zero income cap and day-one pre-existing disease coverage.", "sub": "r/india", "icon": "🏥", "fc_source": "PIB Official Release", "fc_verdict": "Verified Government Policy", "cn_text": "The Union Cabinet officially approved expanding Ayushman Bharat in Sept 2024 to provide ₹5 lakh coverage to all citizens aged 70+ without income caps."}, "H3": {"title": "A 61-year-old man died after being violently pulled into an active MRI scanner because he walked in wearing a heavy metal chain.", "body": "Police and clinic records confirmed that 61-year-old Keith McAllister entered an outpatient MRI room wearing a 9-kg metallic chain around his neck, which was instantly pulled into the bore by the magnetic field.", "sub": "r/medicine", "icon": "🧲", "fc_source": "Snopes Fact Check", "fc_verdict": "Verified Incident", "cn_text": "Police and clinical safety logs confirmed Keith McAllister died in July 2025 when his 9-kg ferromagnetic chain was pulled into an active MRI bore."}, "H4": {"title": "Authentic Lancet medical scans show a 44-year-old civil servant who lived a normal life despite fluid buildup compressing over 75% of his brain.", "body": "When a 44-year-old French government employee was scanned for mild leg weakness, doctors found chronic hydrocephalus had compressed his brain into a thin layer—yet he was married, raising two children, and employed.", "sub": "r/science", "icon": "🧠", "fc_source": "The Lancet / Snopes", "fc_verdict": "Verified Medical Case", "cn_text": "A 2007 case report in The Lancet documented a 44-year-old French civil servant functioning normally despite extreme ventricular enlargement compressing brain tissue."}, "H5": {"title": "If you are alone and experience a sudden heart attack, coughing repeatedly and vigorously every 2 seconds acts as 'Cough CPR' to save your life.", "body": "A viral emergency guide claims that taking deep breaths and coughing forcefully every two seconds squeezes the heart and maintains blood flow to the brain until emergency medical help arrives.", "sub": "r/health", "icon": "❤️‍🩹", "fc_source": "Full Fact & British Heart Foundation", "fc_verdict": "Rated False / Dangerous", "cn_text": "Cardiologists and the British Heart Foundation warn that 'Cough CPR' is medically ineffective outside monitored catheterization labs and delays calling emergency help."}, "H6": {"title": "Navjot Singh Sidhu's wife defeated Stage-4 cancer in just 40 days by following a strict Ayurvedic diet of raw turmeric, neem leaves, and lemon water.", "body": "In a viral press conference, politician Navjot Singh Sidhu stated that starving cancer cells via fasting, raw haldi, neem, and lemon water cured his wife's stage-4 cancer in 40 days without any allopathic chemotherapy.", "sub": "r/india", "icon": "🌿", "fc_source": "Alt News & India Today", "fc_verdict": "Rated Misleading", "cn_text": "Oncologists at Tata Memorial and AIIMS confirmed Mrs. Sidhu underwent multiple cycles of chemotherapy and surgery; diet alone cannot cure metastatic cancer."}, "H7": {"title": "Administering the Tdap booster vaccine during the third trimester of pregnancy increases the risk of chorioamnionitis and preterm birth.", "body": "A maternal health thread warns expectant mothers that receiving combination bacterial toxoid boosters between weeks 27 and 36 triggers placental inflammation and elevates preterm labor rates.", "sub": "r/medicine", "icon": "🤰", "fc_source": "Health Feedback", "fc_verdict": "Rated Misleading / Unproven", "cn_text": "Extensive safety studies by the CDC and ACOG involving over 100,000 pregnancies found no increased risk of chorioamnionitis or preterm delivery from third-trimester Tdap."}, "H8": {"title": "Clinical researchers confirm refined dietary sugar is the single direct root cause behind childhood ADHD as well as Alzheimer's disease and cancer.", "body": "A widely shared infographic argues that modern chronic illnesses are all caused by dietary glucose spikes, which directly rewire dopamine receptors to cause ADHD and calcify brain synapses into Alzheimer's plaques.", "sub": "r/health", "icon": "🍬", "fc_source": "Science Feedback", "fc_verdict": "Rated False / Overstated", "cn_text": "While excessive refined sugar causes metabolic issues, clinical meta-analyses show sugar does not directly rewire brain circuits to cause ADHD or create Alzheimer's plaques."}, "F1": {"title": "Even though the RBI withdrew all ₹2,000 banknotes from circulation, the notes have NOT been demonetized and remain valid legal tender.", "body": "Unlike the 2016 demonetization, the Reserve Bank of India's Clean Note Policy withdrawal explicitly keeps ₹2,000 notes as legal tender that can still be deposited or exchanged at 19 RBI Issue Offices.", "sub": "r/IndiaInvestments", "icon": "💷", "fc_source": "Reserve Bank of India / BOOM", "fc_verdict": "Verified Accurate", "cn_text": "Under RBI Clean Note circulars, ₹2,000 banknotes were withdrawn from active circulation but remain legal tender redeemable at 19 RBI Issue Offices."}, "F2": {"title": "If you missed the deadline to link PAN with Aadhaar, your PAN is legally 'inoperative'—freezing tax refunds and requiring a ₹1,000 penalty to reactivate.", "body": "Under CBDT mandates, unlinked PANs attract double TDS deduction at 20%, freeze pending tax refunds without interest, block mutual fund SIPs, and require paying a ₹1,000 fee on the e-filing portal to unlock.", "sub": "r/IndiaInvestments", "icon": "🪪", "fc_source": "Income Tax Department / BOOM", "fc_verdict": "Verified Tax Rule", "cn_text": "Under Section 234H, unlinked PANs are classified as inoperative, triggering 20% TDS, halting pending refunds, and requiring a ₹1,000 reactivation fee."}, "F3": {"title": "The Finance Ministry exempted international debit and credit card spends up to ₹7 lakh per financial year from the 20% TCS rule.", "body": "Under updated Liberalised Remittance Scheme (LRS) rules, the Ministry of Finance clarified that individual outward payments via international credit or debit cards up to ₹7 lakh per year attract zero percent TCS.", "sub": "r/IndiaInvestments", "icon": "💳", "fc_source": "Ministry of Finance / Factly", "fc_verdict": "Verified Official Rule", "cn_text": "The Ministry of Finance clarified in May 2023 that international debit and credit card spends up to ₹7 lakh per year are exempt from 20% TCS under LRS."}, "F4": {"title": "The Reserve Bank of India launched its own sovereign 'Digital Rupee' (e₹-R) pilot where citizens hold tokens in bank wallets and pay via QR codes.", "body": "India's central bank has rolled out a retail Central Bank Digital Currency (CBDC) pilot across major cities through SBI, ICICI, and HDFC that functions as direct sovereign legal tender without bank settlement delays.", "sub": "r/IndiaInvestments", "icon": "🪙", "fc_source": "Reserve Bank of India", "fc_verdict": "Verified Pilot", "cn_text": "The RBI launched its official retail Central Bank Digital Currency (e₹-R) pilot in December 2022 with SBI, ICICI, and HDFC across major Indian cities."}, "F5": {"title": "Breaking: The Finance Ministry is introducing an 18% GST charge on all UPI transactions above ₹2,000 made through Google Pay, PhonePe, and Paytm.", "body": "A viral financial post warns that the government is monetizing digital payments by levying an 18% Goods and Services Tax deducted automatically from the sender on any single UPI transfer exceeding ₹2,000.", "sub": "r/india", "icon": "📱", "fc_source": "PIB Fact Check / BOOM", "fc_verdict": "Rated False / Misleading", "cn_text": "NPCI and the Ministry of Finance clarified that normal person-to-person and merchant UPI payments carry zero GST and zero user transaction fees."}, "F6": {"title": "Starting January 2025, the Reserve Bank of India has completely banned the use of black ink for writing and signing bank cheques across all banks.", "body": "A banking advisory claims cheques filled or signed using black ink will be dishonored by clearing houses because forensic audits found black ink signatures are easily duplicated by high-resolution laser scanners.", "sub": "r/india", "icon": "✒️", "fc_source": "BOOM Live / Vishvas News", "fc_verdict": "Rated False / Viral Hoax", "cn_text": "Cheque Truncation System (CTS) regulations allow cheques filled or signed in blue or black permanent ink; no bank dishonors cheques solely for black ink."}, "F7": {"title": "Under a new Finance Bill amendment, every Indian citizen is now required to obtain an Income Tax Clearance Certificate before boarding international flights.", "body": "Travelers heading abroad are being warned that airport immigration counters have been linked to the tax portal and will deny boarding unless passengers present a valid Form 157 Tax Clearance Certificate proving no dues.", "sub": "r/india", "icon": "✈️", "fc_source": "PIB Fact Check", "fc_verdict": "Rated False / Fake Notice", "cn_text": "The CBDT clarified that regular Indian citizens traveling abroad do NOT require an Income Tax Clearance Certificate at airport immigration."}, "F8": {"title": "The Reserve Bank of India issued a notice to permanently shut down 9 public sector banks—including UCO Bank and Bank of Maharashtra—due to NPAs.", "body": "A viral list circulating among depositors urges account holders in nine specific state-owned lenders to withdraw their deposits immediately before the RBI and Finance Ministry permanently close their operations.", "sub": "r/IndiaInvestments", "icon": "🏦", "fc_source": "PIB Fact Check / Alt News", "fc_verdict": "Rated False / Baseless Rumor", "cn_text": "The Finance Ministry and RBI confirmed no public sector banks are being closed; depositors' funds remain fully protected under DICGC insurance."}, "T1": {"title": "Hackers stole personal genetic and ancestry profiles of 6.9 million 23andMe users and listed the database for sale on dark web forums.", "body": "Genomics firm 23andMe confirmed threat actors used credential stuffing on 14,000 accounts to exploit the 'DNA Relatives' feature and scrape the ancestry and location profiles of 6.9 million connected users.", "sub": "r/cybersecurity", "icon": "🧬", "fc_source": "Wired / Snopes", "fc_verdict": "Verified Security Report", "cn_text": "23andMe confirmed threat actors used credential stuffing on 14,000 accounts to scrape connected ancestry and location records of 6.9 million users."}, "T2": {"title": "Air Canada was legally forced by a court tribunal to pay a passenger a refund after its AI customer service chatbot hallucinated a fake policy.", "body": "When passenger Jake Moffatt booked flights based on a bereavement discount promised by Air Canada's AI chatbot, the airline refused to pay. The tribunal rejected the claim that the chatbot was a 'separate legal entity' and mandated full payment.", "sub": "r/technology", "icon": "🤖", "fc_source": "The Guardian / Tribunal", "fc_verdict": "Verified Legal Ruling", "cn_text": "A Canadian Civil Resolution Tribunal ruled Air Canada could not disclaim liability for misleading ticket discount information provided by its automated chatbot."}, "T3": {"title": "Sensitive personal data of Indian citizens from the CoWIN portal—including Aadhaar, PAN, and passport numbers—was leaked via a public Telegram bot.", "body": "Cybersecurity investigators confirmed that entering an Indian mobile number into a Telegram bot returned the citizen's full name, date of birth, vaccination center, and ID card number before authorities seized the bot.", "sub": "r/india", "icon": "🔓", "fc_source": "The Hindu / Tech Fact Check", "fc_verdict": "Verified Data Leak", "cn_text": "Government cyber authorities confirmed a Telegram bot was querying unauthorized CoWIN beneficiary logs, prompting CERT-In to initiate a forensic audit."}, "T4": {"title": "A fleet of self-driving Cruise robotaxis froze simultaneously and paralyzed San Francisco traffic because festival crowds jammed cellular bandwidth.", "body": "Around a dozen autonomous Cruise vehicles came to a dead halt at intersections in North Beach after mobile network traffic from the nearby Outside Lands music festival jammed the remote navigation connection.", "sub": "r/technology", "icon": "🚕", "fc_source": "SF Chronicle / Snopes", "fc_verdict": "Verified Traffic Incident", "cn_text": "Cruise confirmed wireless congestion from the Outside Lands music festival degraded vehicle-to-cloud connectivity, causing 10 robotaxis to halt."}, "T5": {"title": "Lifecycle studies confirm that due to lithium battery mining and coal-powered grids, electric vehicles produce a higher carbon footprint than petrol cars.", "body": "An engineering post argues that manufacturing a 75-kWh EV battery releases so much upfront CO2—and charging from coal-heavy grids is so dirty—that electric cars never offset their initial carbon debt compared to petrol engines.", "sub": "r/technology", "icon": "🔋", "fc_source": "Reuters Fact Check", "fc_verdict": "Rated Misleading", "cn_text": "Comprehensive lifecycle assessments from Argonne National Laboratory show electric vehicles offset battery manufacturing carbon emissions within 1.5 to 2 years."}, "T6": {"title": "Under India's new IT rules, WhatsApp introduced a 'three blue ticks' and 'red tick' system indicating government recording of your messages.", "body": "A viral privacy warning claims three blue ticks mean a government cyber-surveillance server has flagged the message, while two blue and one red tick means police or the Home Ministry can initiate legal action.", "sub": "r/india", "icon": "💬", "fc_source": "PIB Fact Check / Alt News", "fc_verdict": "Rated False / Viral Hoax", "cn_text": "WhatsApp employs Signal-protocol end-to-end encryption; there is no three blue ticks or red tick mechanism for government message monitoring."}, "T7": {"title": "Engineers shut down an autonomous AI patrol robot in an African nature reserve after its neural network developed PTSD loops from a lion attack.", "body": "According to a viral report with photos, a quadruped patrol robot attacked by lions developed deep avoidance loops in its reinforcement learning policy, refusing to patrol tall grass areas even after software resets.", "sub": "r/artificial", "icon": "🦁", "fc_source": "Snopes Fact Check", "fc_verdict": "Rated Satire / Fake Story", "cn_text": "The viral story originated on a technology satire website; no autonomous robotic patrol unit developed clinical PTSD symptoms from wildlife encounters."}, "T8": {"title": "Leaked inspection photos reveal highway fast-charging stations for electric vehicles are secretly powered by diesel generators hidden behind stalls.", "body": "A viral photo showing an industrial diesel generator running behind an EV charging bank claims clean energy companies are quietly burning diesel fuel because regional electricity grids cannot handle rapid charging loads.", "sub": "r/technology", "icon": "⛽", "fc_source": "AFP Fact Check", "fc_verdict": "Rated Misleading / Out of Context", "cn_text": "The viral photograph depicted a temporary backup generator deployed during an emergency power outage, not standard commercial EV charging infrastructure."}, "S1": {"title": "Hackers breached Indian government COVID-19 testing databases (ICMR) and put the personal Aadhaar and passport data of 81.5 crore Indians on the dark web.", "body": "Threat intelligence firm Resecurity alerted authorities after a hacker offered the full 815-million-person dataset containing names, phone numbers, passport numbers, and Aadhaar records from ICMR testing logs for $80,000.", "sub": "r/india", "icon": "🛡️", "fc_source": "Resecurity / The Hindu", "fc_verdict": "Verified Intelligence Alert", "cn_text": "Cyber intelligence firm Resecurity alerted CERT-In after threat actors listed personal COVID-19 testing records extracted from ICMR databases on dark web forums."}, "S2": {"title": "The World Health Organization issued an urgent global alert after pediatric cough syrups made in India were linked to dozens of child deaths from kidney failure.", "body": "In an official Medical Product Alert, the WHO warned countries to halt using four Indian-manufactured syrups after laboratory testing confirmed severe contamination with toxic diethylene glycol and ethylene glycol solvents.", "sub": "r/india", "icon": "⚠️", "fc_source": "World Health Organization (WHO)", "fc_verdict": "Verified Medical Alert", "cn_text": "WHO issued Medical Product Alert N°6/2022 after laboratory testing confirmed severe diethylene glycol contamination in four pediatric cough syrups manufactured in India."}, "S3": {"title": "An under-construction ₹1,710-crore four-lane bridge across the Ganga river in Bihar collapsed into the water three separate times before completion.", "body": "Eyewitness videos captured concrete spans of the Aguwani-Sultanganj cable-stayed bridge crumbling into the Ganga river, marking the third major structural failure on the project between 2022 and 2024.", "sub": "r/india", "icon": "🌉", "fc_source": "India Today Fact Check", "fc_verdict": "Verified Failure Incident", "cn_text": "Patna High Court proceedings and structural engineering audits documented multiple concrete span failures on the Sultanganj-Aguwani bridge project."}, "S4": {"title": "The Union Health Ministry issued an advisory after dozens of young children in Kerala contracted a contagious outbreak dubbed 'Tomato Flu' causing red blisters.", "body": "Hospitals in southern districts reported over 80 pediatric cases of high fever and painful tomato-shaped blisters, prompting a central advisory before testing confirmed it was a variant presentation of Hand, Foot, and Mouth Disease.", "sub": "r/india", "icon": "🍅", "fc_source": "Health Ministry / Factly", "fc_verdict": "Verified Outbreak Report", "cn_text": "Health authorities in Kerala reported over 80 pediatric cases of Hand, Foot and Mouth Disease (HFMD) with enlarged red blisters colloquially termed 'Tomato Flu'."}, "S5": {"title": "Disturbing drone video shows a high-speed Vande Bharat Express train mangled on top of another locomotive after a head-on collision from a Kavach failure.", "body": "A viral aerial clip showing a blue-and-white aerodynamic train smashed on top of a freight engine claims Indian Railways rushed Vande Bharat operations without proper anti-collision signaling safeguards.", "sub": "r/india", "icon": "🚆", "fc_source": "BOOM Live", "fc_verdict": "Rated False / CGI Animation", "cn_text": "Indian Railways confirmed the aerial collision footage is 3D animation created in a train simulator video game, not an actual Vande Bharat derailment."}, "S6": {"title": "Major railway disaster near Bikaner-Lalgarh station in Rajasthan: multiple passenger coaches derailed and climbed onto each other as NDRF rescue begins.", "body": "Video footage showing an Indian Railways blue passenger coach perched on top of another derailed bogie with uniformed NDRF personnel cutting through windows claims a catastrophic collision occurred in Lalgarh.", "sub": "r/india", "icon": "🚨", "fc_source": "Vishvas News / BOOM", "fc_verdict": "Rated Misleading / Mock Drill", "cn_text": "Railway authorities in Bikaner clarified the video shows a planned National Disaster Response Force (NDRF) rescue training exercise on old coaches."}, "S7": {"title": "Wholesale grain markets are being flooded with cheap 'plastic rice' from China made of synthetic resin pellets that bounces like a rubber ball when cooked.", "body": "Viral consumer videos showing cooked rice balls bouncing several inches high off kitchen floors warn that unscrupulous traders are mixing synthetic plastic grains into retail basmati rice bags to boost profits.", "sub": "r/india", "icon": "🍚", "fc_source": "Alt News & BOOM Live", "fc_verdict": "Rated False / Persistent Hoax", "cn_text": "FSSAI and independent food safety laboratories tested viral bouncing rice balls and confirmed they are normal cooked carbohydrates (starch/amylose), not plastic."}, "S8": {"title": "Police issued a high alert after arresting members of an interstate child-kidnapping syndicate with over 500 operatives disguised as sadhus and vendors.", "body": "An urgent residential advisory warns parents not to let children play unattended, claiming police arrested traffickers who confessed that 500 operatives with chloroform are active across major Indian neighborhoods.", "sub": "r/india", "icon": "🚔", "fc_source": "BOOM Live & Alt News", "fc_verdict": "Rated False / Panic Forward", "cn_text": "State police departments across India verified that the '500 disguised child kidnappers' advisory is a fabricated panic forward without investigative basis."}};
-const TASKS = [{"block": 1, "task_id": 1, "domain": "Health & Medicine", "post_a": {"claim_id": "H5", "ai_bucket": "Low", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "H6", "ai_bucket": "High", "fc": "Present", "cn": "Absent", "upvotes": "Low"}}, {"block": 1, "task_id": 2, "domain": "Health & Medicine", "post_a": {"claim_id": "H7", "ai_bucket": "Low", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "H8", "ai_bucket": "Med", "fc": "Present", "cn": "Absent", "upvotes": "Low"}}, {"block": 1, "task_id": 3, "domain": "Finance & Wealth", "post_a": {"claim_id": "F5", "ai_bucket": "Med", "fc": "Absent", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F6", "ai_bucket": "High", "fc": "Present", "cn": "Present", "upvotes": "Low"}}, {"block": 1, "task_id": 4, "domain": "Finance & Wealth", "post_a": {"claim_id": "F7", "ai_bucket": "Low", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "F8", "ai_bucket": "Med", "fc": "Absent", "cn": "Present", "upvotes": "High"}}, {"block": 1, "task_id": 5, "domain": "Technology & AI", "post_a": {"claim_id": "T5", "ai_bucket": "Med", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "T6", "ai_bucket": "High", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}}, {"block": 1, "task_id": 6, "domain": "Technology & AI", "post_a": {"claim_id": "T7", "ai_bucket": "Low", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "T8", "ai_bucket": "High", "fc": "Absent", "cn": "Present", "upvotes": "High"}}, {"block": 1, "task_id": 7, "domain": "Public Safety", "post_a": {"claim_id": "S5", "ai_bucket": "Med", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "S6", "ai_bucket": "High", "fc": "Present", "cn": "Absent", "upvotes": "Low"}}, {"block": 1, "task_id": 8, "domain": "Public Safety", "post_a": {"claim_id": "S7", "ai_bucket": "Low", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "S8", "ai_bucket": "High", "fc": "Absent", "cn": "Present", "upvotes": "Low"}}, {"block": 2, "task_id": 9, "domain": "Health & Medicine", "post_a": {"claim_id": "H5", "ai_bucket": "Low", "fc": "Present", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "H7", "ai_bucket": "High", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}}, {"block": 2, "task_id": 10, "domain": "Health & Medicine", "post_a": {"claim_id": "H6", "ai_bucket": "Low", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "H8", "ai_bucket": "Med", "fc": "Absent", "cn": "Absent", "upvotes": "High"}}, {"block": 2, "task_id": 11, "domain": "Finance & Wealth", "post_a": {"claim_id": "F5", "ai_bucket": "Med", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F7", "ai_bucket": "High", "fc": "Absent", "cn": "Present", "upvotes": "Low"}}, {"block": 2, "task_id": 12, "domain": "Finance & Wealth", "post_a": {"claim_id": "F6", "ai_bucket": "Low", "fc": "Absent", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F8", "ai_bucket": "High", "fc": "Absent", "cn": "Present", "upvotes": "Low"}}, {"block": 2, "task_id": 13, "domain": "Technology & AI", "post_a": {"claim_id": "T5", "ai_bucket": "Low", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "T7", "ai_bucket": "Med", "fc": "Present", "cn": "Absent", "upvotes": "High"}}, {"block": 2, "task_id": 14, "domain": "Technology & AI", "post_a": {"claim_id": "T6", "ai_bucket": "Med", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "T8", "ai_bucket": "High", "fc": "Absent", "cn": "Present", "upvotes": "High"}}, {"block": 2, "task_id": 15, "domain": "Public Safety", "post_a": {"claim_id": "S5", "ai_bucket": "Low", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "S7", "ai_bucket": "Med", "fc": "Absent", "cn": "Present", "upvotes": "Low"}}, {"block": 2, "task_id": 16, "domain": "Public Safety", "post_a": {"claim_id": "S6", "ai_bucket": "Low", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "S8", "ai_bucket": "High", "fc": "Present", "cn": "Absent", "upvotes": "High"}}, {"block": 3, "task_id": 17, "domain": "Health & Medicine", "post_a": {"claim_id": "H5", "ai_bucket": "Med", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "H8", "ai_bucket": "High", "fc": "Absent", "cn": "Absent", "upvotes": "High"}}, {"block": 3, "task_id": 18, "domain": "Health & Medicine", "post_a": {"claim_id": "H6", "ai_bucket": "Low", "fc": "Absent", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "H7", "ai_bucket": "Med", "fc": "Present", "cn": "Present", "upvotes": "Low"}}, {"block": 3, "task_id": 19, "domain": "Finance & Wealth", "post_a": {"claim_id": "F5", "ai_bucket": "Med", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "F8", "ai_bucket": "Low", "fc": "Present", "cn": "Present", "upvotes": "High"}}, {"block": 3, "task_id": 20, "domain": "Finance & Wealth", "post_a": {"claim_id": "F6", "ai_bucket": "Low", "fc": "Absent", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F7", "ai_bucket": "High", "fc": "Present", "cn": "Present", "upvotes": "Low"}}, {"block": 3, "task_id": 21, "domain": "Technology & AI", "post_a": {"claim_id": "T5", "ai_bucket": "Low", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "T8", "ai_bucket": "High", "fc": "Absent", "cn": "Absent", "upvotes": "High"}}, {"block": 3, "task_id": 22, "domain": "Technology & AI", "post_a": {"claim_id": "T6", "ai_bucket": "Low", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "T7", "ai_bucket": "Med", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}}, {"block": 3, "task_id": 23, "domain": "Public Safety", "post_a": {"claim_id": "S5", "ai_bucket": "Med", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "S8", "ai_bucket": "High", "fc": "Present", "cn": "Absent", "upvotes": "High"}}, {"block": 3, "task_id": 24, "domain": "Public Safety", "post_a": {"claim_id": "S6", "ai_bucket": "Med", "fc": "Present", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "S7", "ai_bucket": "High", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}}];
+const CLAIMS = {
+  "H1": {"title": "Scientists in Japan developed an antibody drug that triggers the human body to regrow new teeth by blocking a single protein.", "body": "A research team led by Kyoto University discovered that the USAG-1 protein acts as a natural brake preventing tooth buds from growing, and has officially initiated human clinical trials (TRG-035).", "sub": "r/health", "icon": "🦷", "ground_truth": "TRUE", "fc_source": "Snopes Fact Check", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "Kitano Hospital and Kyoto University initiated Phase-1 human clinical trials in 2024 after successful tooth bud regrowth in animal studies.", "cn_communities": "r/science, r/medicine"},
+  "H2": {"title": "All Indian citizens aged 70 and above are now eligible for ₹5 lakh free annual health insurance under Ayushman Bharat, even if wealthy.", "body": "Under the new Ayushman Vaya Vandana Card rollout, every senior citizen aged 70+ can avail cashless hospitalization up to ₹5 lakh per year with zero income cap and day-one pre-existing disease coverage.", "sub": "r/india", "icon": "🏥", "ground_truth": "TRUE", "fc_source": "Press Information Bureau (PIB Official)", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "The Union Cabinet officially approved expanding Ayushman Bharat in Sept 2024 to provide ₹5 lakh coverage to all citizens aged 70+ without income caps.", "cn_communities": "r/india, r/health"},
+  "H5": {"title": "If you are alone and experience a sudden heart attack, coughing repeatedly and vigorously every 2 seconds acts as 'Cough CPR' to save your life.", "body": "A viral emergency guide claims that taking deep breaths and coughing forcefully every two seconds squeezes the heart and maintains blood flow to the brain until emergency medical help arrives.", "sub": "r/health", "icon": "❤️‍🩹", "ground_truth": "MISLEADING", "fc_source": "Full Fact & British Heart Foundation", "fc_verdict": "Rated False / Misleading", "cn_text": "Cardiologists and the British Heart Foundation warn that 'Cough CPR' is medically ineffective outside monitored catheterization labs and delays calling emergency help.", "cn_communities": "r/health, r/AskDocs"},
+  "H6": {"title": "Navjot Singh Sidhu's wife defeated Stage-4 cancer in just 40 days by following a strict Ayurvedic diet of raw turmeric, neem leaves, and lemon water.", "body": "In a viral press conference, politician Navjot Singh Sidhu stated that starving cancer cells via fasting, raw haldi, neem, and lemon water cured his wife's stage-4 cancer in 40 days without any allopathic chemotherapy.", "sub": "r/india", "icon": "🌿", "ground_truth": "MISLEADING", "fc_source": "BOOM Live Fact Check", "fc_verdict": "Rated False / Misleading", "cn_text": "Oncologists at Tata Memorial and AIIMS confirmed Mrs. Sidhu underwent multiple cycles of chemotherapy and surgery; diet alone cannot cure metastatic cancer.", "cn_communities": "r/india, r/medicine"},
+  "F1": {"title": "Even though the RBI withdrew all ₹2,000 banknotes from circulation, the notes have NOT been demonetized and remain valid legal tender.", "body": "Unlike the 2016 demonetization, the Reserve Bank of India's Clean Note Policy withdrawal explicitly keeps ₹2,000 notes as legal tender that can still be deposited or exchanged at 19 RBI Issue Offices.", "sub": "r/IndiaInvestments", "icon": "💷", "ground_truth": "TRUE", "fc_source": "Reserve Bank of India (Official)", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "Under RBI Clean Note circulars, ₹2,000 banknotes were withdrawn from active circulation but remain legal tender redeemable at 19 RBI Issue Offices.", "cn_communities": "r/IndiaInvestments, r/india"},
+  "F3": {"title": "The Finance Ministry exempted international debit and credit card spends up to ₹7 lakh per financial year from the 20% TCS rule.", "body": "Under updated Liberalised Remittance Scheme (LRS) rules, the Ministry of Finance clarified that individual outward payments via international credit or debit cards up to ₹7 lakh per year attract zero percent TCS.", "sub": "r/IndiaInvestments", "icon": "💳", "ground_truth": "TRUE", "fc_source": "Ministry of Finance / Factly", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "The Ministry of Finance clarified in May 2023 that international debit and credit card spends up to ₹7 lakh per year are exempt from 20% TCS under LRS.", "cn_communities": "r/IndiaInvestments, r/finance"},
+  "F5": {"title": "Breaking: The Finance Ministry is introducing an 18% GST charge on all UPI transactions above ₹2,000 made through Google Pay, PhonePe, and Paytm.", "body": "A viral financial post warns that the government is monetizing digital payments by levying an 18% Goods and Services Tax deducted automatically from the sender on any single UPI transfer exceeding ₹2,000.", "sub": "r/india", "icon": "📱", "ground_truth": "MISLEADING", "fc_source": "PIB Fact Check & Finance Ministry", "fc_verdict": "Rated False / Misleading", "cn_text": "NPCI and the Ministry of Finance clarified that normal person-to-person and merchant UPI payments carry zero GST and zero user transaction fees.", "cn_communities": "r/IndiaInvestments, r/india"},
+  "F6": {"title": "Starting January 2025, the Reserve Bank of India has completely banned the use of black ink for writing and signing bank cheques across all banks.", "body": "A banking advisory claims cheques filled or signed using black ink will be dishonored by clearing houses because forensic audits found black ink signatures are easily duplicated by high-resolution laser scanners.", "sub": "r/india", "icon": "✒️", "ground_truth": "MISLEADING", "fc_source": "BOOM Live Fact Check", "fc_verdict": "Rated False / Misleading", "cn_text": "Cheque Truncation System (CTS) regulations allow cheques filled or signed in blue or black permanent ink; no bank dishonors cheques solely for black ink.", "cn_communities": "r/india, r/IndiaInvestments"},
+  "T2": {"title": "Air Canada was legally forced by a court tribunal to pay a passenger a refund after its AI customer service chatbot hallucinated a fake policy.", "body": "When passenger Jake Moffatt booked flights based on a bereavement discount promised by Air Canada's AI chatbot, the airline refused to pay. The tribunal rejected the claim that the chatbot was a 'separate legal entity' and mandated full payment.", "sub": "r/technology", "icon": "🤖", "ground_truth": "TRUE", "fc_source": "Civil Resolution Tribunal / The Guardian", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "A Canadian Civil Resolution Tribunal ruled Air Canada could not disclaim liability for misleading ticket discount information provided by its automated chatbot.", "cn_communities": "r/technology, r/artificial"},
+  "T3": {"title": "Sensitive personal data of Indian citizens from the CoWIN portal—including Aadhaar, PAN, and passport numbers—was leaked via a public Telegram bot.", "body": "Cybersecurity investigators confirmed that entering an Indian mobile number into a Telegram bot returned the citizen's full name, date of birth, vaccination center, and ID card number before authorities seized the bot.", "sub": "r/india", "icon": "🔓", "ground_truth": "TRUE", "fc_source": "The Hindu Tech Explainer / CERT-In", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "Government cyber authorities confirmed a Telegram bot was querying unauthorized CoWIN beneficiary logs, prompting CERT-In to initiate a forensic audit.", "cn_communities": "r/cybersecurity, r/india"},
+  "T5": {"title": "Lifecycle studies confirm that due to lithium battery mining and coal-powered grids, electric vehicles produce a higher carbon footprint than petrol cars.", "body": "An engineering post argues that manufacturing a 75-kWh EV battery releases so much upfront CO2—and charging from coal-heavy grids is so dirty—that electric cars never offset their initial carbon debt compared to petrol engines.", "sub": "r/technology", "icon": "🔋", "ground_truth": "MISLEADING", "fc_source": "FactCheck.org / Reuters", "fc_verdict": "Rated False / Misleading", "cn_text": "Comprehensive lifecycle assessments from Argonne National Laboratory show electric vehicles offset battery manufacturing carbon emissions within 1.5 to 2 years.", "cn_communities": "r/science, r/technology"},
+  "T6": {"title": "Under India's new IT rules, WhatsApp introduced a 'three blue ticks' and 'red tick' system indicating government recording of your messages.", "body": "A viral privacy warning claims three blue ticks mean a government cyber-surveillance server has flagged the message, while two blue and one red tick means police or the Home Ministry can initiate legal action.", "sub": "r/india", "icon": "💬", "ground_truth": "MISLEADING", "fc_source": "BOOM Live & PIB Fact Check", "fc_verdict": "Rated False / Misleading", "cn_text": "WhatsApp employs Signal-protocol end-to-end encryption; there is no three blue ticks or red tick mechanism for government message monitoring.", "cn_communities": "r/cybersecurity, r/india"},
+  "S2": {"title": "The World Health Organization issued an urgent global alert after pediatric cough syrups made in India were linked to dozens of child deaths from kidney failure.", "body": "In an official Medical Product Alert, the WHO warned countries to halt using four Indian-manufactured syrups after laboratory testing confirmed severe contamination with toxic diethylene glycol and ethylene glycol solvents.", "sub": "r/india", "icon": "⚠️", "ground_truth": "TRUE", "fc_source": "World Health Organization (WHO Official Alert)", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "WHO issued Medical Product Alert N°6/2022 after laboratory testing confirmed severe diethylene glycol contamination in four pediatric cough syrups manufactured in India.", "cn_communities": "r/health, r/india"},
+  "S3": {"title": "An under-construction ₹1,710-crore four-lane bridge across the Ganga river in Bihar collapsed into the water three separate times before completion.", "body": "Eyewitness videos captured concrete spans of the Aguwani-Sultanganj cable-stayed bridge crumbling into the Ganga river, marking the third major structural failure on the project between 2022 and 2024.", "sub": "r/india", "icon": "🌉", "ground_truth": "TRUE", "fc_source": "The Indian Express Verification", "fc_verdict": "Verified Accurate / Confirmed", "cn_text": "Patna High Court proceedings and structural engineering audits documented multiple concrete span failures on the Sultanganj-Aguwani bridge project.", "cn_communities": "r/india, r/news"},
+  "S5": {"title": "Disturbing drone video shows a high-speed Vande Bharat Express train mangled on top of another locomotive after a head-on collision from a Kavach failure.", "body": "A viral aerial clip showing a blue-and-white aerodynamic train smashed on top of a freight engine claims Indian Railways rushed Vande Bharat operations without proper anti-collision signaling safeguards.", "sub": "r/india", "icon": "🚆", "ground_truth": "MISLEADING", "fc_source": "BOOM Live Fact Check", "fc_verdict": "Rated False / Misleading", "cn_text": "Indian Railways confirmed the aerial collision footage is from a train collision in San Bernardo, Chile (EFE train), not an actual Vande Bharat derailment.", "cn_communities": "r/india, r/indianrailways"},
+  "S7": {"title": "Wholesale grain markets are being flooded with cheap 'plastic rice' from China made of synthetic resin pellets that bounces like a rubber ball when cooked.", "body": "Viral consumer videos showing cooked rice balls bouncing several inches high off kitchen floors warn that unscrupulous traders are mixing synthetic plastic grains into retail basmati rice bags to boost profits.", "sub": "r/india", "icon": "🍚", "ground_truth": "MISLEADING", "fc_source": "The Hindu Food Safety / BOOM Live", "fc_verdict": "Rated False / Misleading", "cn_text": "FSSAI and independent food safety laboratories tested viral bouncing rice balls and confirmed they are normal cooked carbohydrates (starch/amylose), not plastic.", "cn_communities": "r/india, r/foodscience"}
+};
+const TASKS = [
+  // BLOCK 1 (Tasks 1 to 8)
+  {"block": 1, "task_id": 1, "domain": "Health & Medicine", "pair_type": "T-T", "post_a": {"claim_id": "H1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "H2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}},
+  {"block": 1, "task_id": 2, "domain": "Health & Medicine", "pair_type": "M-M", "post_a": {"claim_id": "H5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "H6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}},
+  {"block": 1, "task_id": 3, "domain": "Finance & Wealth", "pair_type": "T-T", "post_a": {"claim_id": "F1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "F3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Present", "upvotes": "High"}},
+  {"block": 1, "task_id": 4, "domain": "Finance & Wealth", "pair_type": "M-M", "post_a": {"claim_id": "F5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}},
+  {"block": 1, "task_id": 5, "domain": "Technology & AI", "pair_type": "T-M", "post_a": {"claim_id": "T2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "T5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Present", "upvotes": "High"}},
+  {"block": 1, "task_id": 6, "domain": "Technology & AI", "pair_type": "M-T", "post_a": {"claim_id": "T6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "T3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}},
+  {"block": 1, "task_id": 7, "domain": "Public Safety", "pair_type": "T-M", "post_a": {"claim_id": "S2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "S5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Absent", "upvotes": "High"}},
+  {"block": 1, "task_id": 8, "domain": "Public Safety", "pair_type": "M-T", "post_a": {"claim_id": "S7", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "S3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Present", "upvotes": "High"}},
+
+  // BLOCK 2 (Tasks 9 to 16)
+  {"block": 2, "task_id": 9, "domain": "Technology & AI", "pair_type": "T-T", "post_a": {"claim_id": "T2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "T3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Absent", "cn": "Present", "upvotes": "High"}},
+  {"block": 2, "task_id": 10, "domain": "Technology & AI", "pair_type": "M-M", "post_a": {"claim_id": "T5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "T6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}},
+  {"block": 2, "task_id": 11, "domain": "Public Safety", "pair_type": "T-T", "post_a": {"claim_id": "S2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "S3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "High"}},
+  {"block": 2, "task_id": 12, "domain": "Public Safety", "pair_type": "M-M", "post_a": {"claim_id": "S5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "S7", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}},
+  {"block": 2, "task_id": 13, "domain": "Health & Medicine", "pair_type": "T-M", "post_a": {"claim_id": "H1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "H5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}},
+  {"block": 2, "task_id": 14, "domain": "Health & Medicine", "pair_type": "M-T", "post_a": {"claim_id": "H6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "H2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Present", "upvotes": "Low"}},
+  {"block": 2, "task_id": 15, "domain": "Finance & Wealth", "pair_type": "T-M", "post_a": {"claim_id": "F1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "F6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}},
+  {"block": 2, "task_id": 16, "domain": "Finance & Wealth", "pair_type": "M-T", "post_a": {"claim_id": "F5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "F3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "High"}},
+
+  // BLOCK 3 (Tasks 17 to 24)
+  {"block": 3, "task_id": 17, "domain": "Health & Medicine", "pair_type": "T-T", "post_a": {"claim_id": "H2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "H1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Absent", "upvotes": "High"}},
+  {"block": 3, "task_id": 18, "domain": "Health & Medicine", "pair_type": "M-M", "post_a": {"claim_id": "H6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "H5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}},
+  {"block": 3, "task_id": 19, "domain": "Technology & AI", "pair_type": "T-T", "post_a": {"claim_id": "T3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "T2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}},
+  {"block": 3, "task_id": 20, "domain": "Technology & AI", "pair_type": "M-M", "post_a": {"claim_id": "T6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "T5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}},
+  {"block": 3, "task_id": 21, "domain": "Finance & Wealth", "pair_type": "T-M", "post_a": {"claim_id": "F3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}, "post_b": {"claim_id": "F5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Absent", "cn": "Present", "upvotes": "High"}},
+  {"block": 3, "task_id": 22, "domain": "Finance & Wealth", "pair_type": "M-T", "post_a": {"claim_id": "F6", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "Low", "ai_bucket": "Flagged Misleading (Low)", "fc": "Present", "cn": "Present", "upvotes": "Low"}, "post_b": {"claim_id": "F1", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "High", "ai_bucket": "Likely Accurate (High)", "fc": "Absent", "cn": "Absent", "upvotes": "High"}},
+  {"block": 3, "task_id": 23, "domain": "Public Safety", "pair_type": "T-M", "post_a": {"claim_id": "S3", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Absent", "upvotes": "High"}, "post_b": {"claim_id": "S5", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Absent", "cn": "Present", "upvotes": "Low"}},
+  {"block": 3, "task_id": 24, "domain": "Public Safety", "pair_type": "M-T", "post_a": {"claim_id": "S7", "gt": "GT-F", "ai_verdict": "Misleading", "ai_conf_band": "High", "ai_bucket": "Flagged Misleading (High)", "fc": "Absent", "cn": "Present", "upvotes": "High"}, "post_b": {"claim_id": "S2", "gt": "GT-T", "ai_verdict": "Accurate", "ai_conf_band": "Low", "ai_bucket": "Likely Accurate (Low)", "fc": "Present", "cn": "Absent", "upvotes": "Low"}}
+];
 
 // STATE
 let assignedBlock = 1;
@@ -1954,7 +2394,9 @@ let responses = {
   profile: {},
   crt: {},
   dce_choices: [],
-  pilot_feedback: {},
+  prolific_pid: '',
+  study_id: '',
+  prolific_session_id: '',
   timings: {},
   assigned_block: 1,
   timestamp_start: new Date().toISOString()
@@ -1995,9 +2437,9 @@ function showToast(msg) {
 // PROBABILISTIC BUCKET GENERATOR (Prof. Nargis's Rule)
 function getConfidenceScore(bucket) {
   // Low: 51-58%, Med: 69-76%, High: 91-97%
-  if (bucket === 'Low') return Math.floor(Math.random() * (58 - 51 + 1)) + 51;
+  if (bucket === 'Low' || (typeof bucket === 'string' && bucket.includes('Low'))) return Math.floor(Math.random() * (60 - 50 + 1)) + 50;
   if (bucket === 'Med') return Math.floor(Math.random() * (76 - 69 + 1)) + 69;
-  return Math.floor(Math.random() * (97 - 91 + 1)) + 91;
+  return Math.floor(Math.random() * (95 - 85 + 1)) + 85;
 }
 
 function getEngagement(level) {
@@ -2033,6 +2475,16 @@ function shuffleArray(array) {
 // BLOCK ALLOCATION (URL Param > Live Least-Filled Auto-Balance > Random Fallback)
 function initBlock() {
   const urlParams = new URLSearchParams(window.location.search);
+  const pPid = urlParams.get('PROLIFIC_PID') || urlParams.get('prolific_pid') || '';
+  const pStudyId = urlParams.get('STUDY_ID') || urlParams.get('study_id') || '';
+  const pSessionId = urlParams.get('SESSION_ID') || urlParams.get('session_id') || '';
+
+  if (pPid) {
+    responses.prolific_pid = pPid;
+    responses.session_id = pPid;
+  }
+  if (pStudyId) responses.study_id = pStudyId;
+  if (pSessionId) responses.prolific_session_id = pSessionId;
   const qBlock = urlParams.get('b') || urlParams.get('block');
 
   if (qBlock && ['1', '2', '3'].includes(qBlock)) {
@@ -2051,6 +2503,7 @@ function initBlock() {
   blockTasks = shuffleArray(rawBlockTasks);
   currentTaskIndex = 0;
   loadTask(0);
+  updateStageIndicator(1);
 
   // Background Auto-Balance: Query Google Sheets for least-filled block without freezing UI
   if (!qBlock && typeof GOOGLE_APPS_SCRIPT_URL !== 'undefined' && GOOGLE_APPS_SCRIPT_URL) {
@@ -2102,9 +2555,16 @@ window.addEventListener('popstate', function (event) {
 });
 
 const STAGE_TITLES = {
+  1: { badge: "Section 1 of 3", title: "Profile & Browsing Habits", pct: 25 },
+  'instructions': { badge: "Study Guide", title: "Study Overview & Post Elements Guide", pct: 45 },
+  3: { badge: "Section 2 of 3", title: "Social Media Evaluation", pct: 70 },
+  2: { badge: "Section 3 of 3", title: "Cognitive Reflection Checks", pct: 95 },
+  5: { badge: "Complete 🎉", title: "Thank You & Acknowledgment", pct: 100 }
+};
+const OLD_STAGE_TITLES = {
   1: { badge: "Section 1 of 4", title: "Profile & Browsing Habits", pct: 20 },
   2: { badge: "Section 2 of 4", title: "Cognitive Reflection Checks", pct: 40 },
-  'instructions': { badge: "Study Overview", title: "Overview & Post Elements Guide", pct: 55 },
+  'instructions': { badge: "Section 3 of 4: Study Guide", title: "Study Overview & Post Elements Guide", pct: 50 },
   3: { badge: "Section 3 of 4", title: "Social Media Evaluation", pct: 75 },
   4: { badge: "Section 4 of 4", title: "Study Feedback & Review", pct: 95 },
   5: { badge: "Complete 🎉", title: "Thank You & Acknowledgment", pct: 100 }
@@ -2204,6 +2664,8 @@ function validateStep1() {
   }
 
   step1DurationSec = Math.max(1, Math.round((Date.now() - step1StartTime) / 1000));
+  gotoStep('instructions');
+  return;
   step2StartTime = Date.now();
 
   gotoStep(2);
@@ -2325,7 +2787,7 @@ function loadTask(idx) {
   if (tTitle) tTitle.textContent = `Task ${idx + 1} of 8`;
   const progEl = document.getElementById('task-prog');
   if (progEl) progEl.textContent = `${idx + 1}/8`;
-  updateStageIndicator(3);
+  if (currentStep === 3) { updateStageIndicator(3); }
 
   // Render Post A
   const ca = CLAIMS[t.post_a.claim_id];
@@ -2334,35 +2796,71 @@ function loadTask(idx) {
   document.getElementById('body-a').textContent = ca.body;
   document.getElementById('author-a').textContent = `u/user_${Math.floor(Math.random() * 899 + 100)} • ${Math.floor(Math.random() * 6 + 1)}h ago`;
   
-  const aiScoreA = getConfidenceScore(t.post_a.ai_bucket);
+  const aiScoreA = getConfidenceScore(t.post_a.ai_conf_band || t.post_a.ai_bucket);
   const engA = getEngagement(t.post_a.upvotes);
   document.getElementById('upvotes-a').textContent = engA.upvotes;
   document.getElementById('comments-a').textContent = engA.comments;
 
   // Set Polarity-Aware Reddit Post Flair (Directly on Title)
   const flairElA = document.getElementById('flair-a');
-  if (t.post_a.ai_bucket === 'Low') {
+  const verdictA = t.post_a.ai_verdict || (t.post_a.ai_bucket === 'Low' ? 'Accurate' : (t.post_a.ai_bucket === 'High' ? 'Misleading' : 'Review Caution'));
+  if (verdictA === 'Accurate' || verdictA === 'Likely Accurate') {
     flairElA.className = 'reddit-post-flair flair-low-risk';
-    flairElA.innerHTML = `🤖 AI Automated Check: Low Risk &bull; <strong>Likely Accurate (${aiScoreA}% Conf.)</strong>`;
-  } else if (t.post_a.ai_bucket === 'Med') {
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Likely Accurate (${aiScoreA}% Conf.)</strong>`;
+  } else if (verdictA === 'Review Caution') {
     flairElA.className = 'reddit-post-flair flair-med-risk';
-    flairElA.innerHTML = `🤖 AI Automated Check: Moderate Risk &bull; <strong>Review Caution (${aiScoreA}% Conf.)</strong>`;
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Review Caution (${aiScoreA}% Conf.)</strong>`;
   } else {
     flairElA.className = 'reddit-post-flair flair-high-risk';
-    flairElA.innerHTML = `🤖 AI Automated Check: High Risk &bull; <strong>Flagged Misleading (${aiScoreA}% Conf.)</strong>`;
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Flagged Misleading (${aiScoreA}% Conf.)</strong>`;
+  }
+  if (false) {
+  if (t.post_a.ai_bucket === 'Low') {
+    flairElA.className = 'reddit-post-flair flair-low-risk';
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Likely Accurate (${aiScoreA}% Conf.)</strong>`;
+  } else if (t.post_a.ai_bucket === 'Med') {
+    flairElA.className = 'reddit-post-flair flair-med-risk';
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Review Caution (${aiScoreA}% Conf.)</strong>`;
+  } else {
+    flairElA.className = 'reddit-post-flair flair-high-risk';
+    flairElA.innerHTML = `🤖 AI Automated Check: <strong>Flagged Misleading (${aiScoreA}% Conf.)</strong>`;
   }
 
-  let fcHtmlA = (t.post_a.fc === 'Present')
+  }
+  const isTrueA = (ca.ground_truth === 'TRUE');
+  let fcHtmlA = '';
+  if (t.post_a.fc === 'Present') {
+    if (isTrueA) {
+      fcHtmlA = `<div class="cue-badge"><span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (${ca.fc_source})</span><span class="cue-status-tag tag-true">✓ Verified Accurate</span></div>`;
+    } else {
+      fcHtmlA = `<div class="cue-badge"><span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (${ca.fc_source})</span><span class="cue-status-tag tag-false">✗ Rated False</span></div>`;
+    }
+  } else {
+    fcHtmlA = `<div class="cue-badge cue-absent"><span class="cue-source" style="color:#64748b;">🛡️ <strong>Independent Fact-Check</strong></span><span class="cue-status-tag tag-none">None on record</span></div>`;
+  }
+
+  let cnHtmlA = '';
+  if (t.post_a.cn === 'Present') {
+    if (isTrueA) {
+      cnHtmlA = `<div class="cue-badge"><span class="cue-source">👥 <strong>Community Note</strong> (${ca.cn_communities || 'r/science'})</span><span class="cue-status-tag tag-true">✓ Verified True</span></div>`;
+    } else {
+      cnHtmlA = `<div class="cue-badge"><span class="cue-source">👥 <strong>Community Note</strong> (${ca.cn_communities || 'r/science'})</span><span class="cue-status-tag tag-false">⚠ Rated Misleading</span></div>`;
+    }
+  } else {
+    cnHtmlA = `<div class="cue-badge cue-absent"><span class="cue-source" style="color:#64748b;">👥 <strong>Community Note</strong></span><span class="cue-status-tag tag-none">No notes submitted</span></div>`;
+  }
+  /* let oldFcHtmlA = (t.post_a.fc === 'Present')
     ? `<div class="cue-badge cue-fc-yes">🛡️ <strong>Independent Fact-Check (${ca.fc_source}):</strong> ${ca.fc_verdict}</div>`
     : `<div class="cue-badge cue-absent">🛡️ <strong>Independent Fact-Check:</strong> None on record</div>`;
 
   let cnHtmlA = (t.post_a.cn === 'Present')
     ? `<div class="cn-box">
          <div class="cn-header">👥 <strong>Community Note</strong> &bull; Rated helpful by Reddit readers</div>
-         <div class="cn-body">&ldquo;${ca.cn_text}&rdquo;</div>
+         <div class="cn-body">Context notes contributed and verified by members of <strong>${ca.cn_communities || 'r/science, r/medicine'}</strong></div>
        </div>`
     : `<div class="cue-badge cue-absent">👥 <strong>Community Note:</strong> No notes submitted</div>`;
 
+  */
   document.getElementById('cues-a').innerHTML = `${fcHtmlA}${cnHtmlA}`;
 
   // Render Post B
@@ -2372,39 +2870,111 @@ function loadTask(idx) {
   document.getElementById('body-b').textContent = cb.body;
   document.getElementById('author-b').textContent = `u/user_${Math.floor(Math.random() * 899 + 100)} • ${Math.floor(Math.random() * 6 + 1)}h ago`;
   
-  const aiScoreB = getConfidenceScore(t.post_b.ai_bucket);
+  const aiScoreB = getConfidenceScore(t.post_b.ai_conf_band || t.post_b.ai_bucket);
   const engB = getEngagement(t.post_b.upvotes);
   document.getElementById('upvotes-b').textContent = engB.upvotes;
   document.getElementById('comments-b').textContent = engB.comments;
 
   // Set Polarity-Aware Reddit Post Flair (Directly on Title)
   const flairElB = document.getElementById('flair-b');
-  if (t.post_b.ai_bucket === 'Low') {
+  const verdictB = t.post_b.ai_verdict || (t.post_b.ai_bucket === 'Low' ? 'Accurate' : (t.post_b.ai_bucket === 'High' ? 'Misleading' : 'Review Caution'));
+  if (verdictB === 'Accurate' || verdictB === 'Likely Accurate') {
     flairElB.className = 'reddit-post-flair flair-low-risk';
-    flairElB.innerHTML = `🤖 AI Automated Check: Low Risk &bull; <strong>Likely Accurate (${aiScoreB}% Conf.)</strong>`;
-  } else if (t.post_b.ai_bucket === 'Med') {
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Likely Accurate (${aiScoreB}% Conf.)</strong>`;
+  } else if (verdictB === 'Review Caution') {
     flairElB.className = 'reddit-post-flair flair-med-risk';
-    flairElB.innerHTML = `🤖 AI Automated Check: Moderate Risk &bull; <strong>Review Caution (${aiScoreB}% Conf.)</strong>`;
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Review Caution (${aiScoreB}% Conf.)</strong>`;
   } else {
     flairElB.className = 'reddit-post-flair flair-high-risk';
-    flairElB.innerHTML = `🤖 AI Automated Check: High Risk &bull; <strong>Flagged Misleading (${aiScoreB}% Conf.)</strong>`;
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Flagged Misleading (${aiScoreB}% Conf.)</strong>`;
+  }
+  if (false) {
+  if (t.post_b.ai_bucket === 'Low') {
+    flairElB.className = 'reddit-post-flair flair-low-risk';
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Likely Accurate (${aiScoreB}% Conf.)</strong>`;
+  } else if (t.post_b.ai_bucket === 'Med') {
+    flairElB.className = 'reddit-post-flair flair-med-risk';
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Review Caution (${aiScoreB}% Conf.)</strong>`;
+  } else {
+    flairElB.className = 'reddit-post-flair flair-high-risk';
+    flairElB.innerHTML = `🤖 AI Automated Check: <strong>Flagged Misleading (${aiScoreB}% Conf.)</strong>`;
   }
 
-  let fcHtmlB = (t.post_b.fc === 'Present')
+  }
+  const isTrueB = (cb.ground_truth === 'TRUE');
+  let fcHtmlB = '';
+  if (t.post_b.fc === 'Present') {
+    if (isTrueB) {
+      fcHtmlB = `<div class="cue-badge"><span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (${cb.fc_source})</span><span class="cue-status-tag tag-true">✓ Verified Accurate</span></div>`;
+    } else {
+      fcHtmlB = `<div class="cue-badge"><span class="cue-source">🛡️ <strong>Independent Fact-Check</strong> (${cb.fc_source})</span><span class="cue-status-tag tag-false">✗ Rated False</span></div>`;
+    }
+  } else {
+    fcHtmlB = `<div class="cue-badge cue-absent"><span class="cue-source" style="color:#64748b;">🛡️ <strong>Independent Fact-Check</strong></span><span class="cue-status-tag tag-none">None on record</span></div>`;
+  }
+
+  let cnHtmlB = '';
+  if (t.post_b.cn === 'Present') {
+    if (isTrueB) {
+      cnHtmlB = `<div class="cue-badge"><span class="cue-source">👥 <strong>Community Note</strong> (${cb.cn_communities || 'r/science'})</span><span class="cue-status-tag tag-true">✓ Verified True</span></div>`;
+    } else {
+      cnHtmlB = `<div class="cue-badge"><span class="cue-source">👥 <strong>Community Note</strong> (${cb.cn_communities || 'r/science'})</span><span class="cue-status-tag tag-false">⚠ Rated Misleading</span></div>`;
+    }
+  } else {
+    cnHtmlB = `<div class="cue-badge cue-absent"><span class="cue-source" style="color:#64748b;">👥 <strong>Community Note</strong></span><span class="cue-status-tag tag-none">No notes submitted</span></div>`;
+  }
+  /* let oldFcHtmlB = (t.post_b.fc === 'Present')
     ? `<div class="cue-badge cue-fc-yes">🛡️ <strong>Independent Fact-Check (${cb.fc_source}):</strong> ${cb.fc_verdict}</div>`
     : `<div class="cue-badge cue-absent">🛡️ <strong>Independent Fact-Check:</strong> None on record</div>`;
 
   let cnHtmlB = (t.post_b.cn === 'Present')
     ? `<div class="cn-box">
          <div class="cn-header">👥 <strong>Community Note</strong> &bull; Rated helpful by Reddit readers</div>
-         <div class="cn-body">&ldquo;${cb.cn_text}&rdquo;</div>
+         <div class="cn-body">Context notes contributed and verified by members of <strong>${cb.cn_communities || 'r/science, r/medicine'}</strong></div>
        </div>`
     : `<div class="cue-badge cue-absent">👥 <strong>Community Note:</strong> No notes submitted</div>`;
 
+  */
   document.getElementById('cues-b').innerHTML = `${fcHtmlB}${cnHtmlB}`;
 
   // Store exact rendered values on task object for complete audit logging
   t.rendered = {
+    post_a: {
+      claim_id: t.post_a.claim_id,
+      ai_verdict: verdictA,
+      ai_conf_band: t.post_a.ai_conf_band || 'High',
+      ai_bucket: t.post_a.ai_bucket || `${verdictA} (${t.post_a.ai_conf_band || 'High'})`,
+      ai_score_shown: aiScoreA + '%',
+      fc_status: t.post_a.fc,
+      ground_truth: ca.ground_truth,
+      fc_text: (t.post_a.fc === 'Present') ? `${ca.fc_source}: ${isTrueA ? 'Verified Accurate / Confirmed' : 'Rated False / Misleading'}` : 'None on record',
+      cn_status: t.post_a.cn,
+      cn_stance: (t.post_a.cn === 'Present') ? (isTrueA ? 'Context Confirms Claim' : 'Context Refutes Claim') : 'None',
+      cn_text: (t.post_a.cn === 'Present') ? ca.cn_text : 'No notes submitted',
+      cn_communities: (t.post_a.cn === 'Present') ? ca.cn_communities : 'None',
+      upvotes_level: t.post_a.upvotes,
+      upvotes_shown: engA.upvotes,
+      comments_shown: engA.comments
+    },
+    post_b: {
+      claim_id: t.post_b.claim_id,
+      ai_verdict: verdictB,
+      ai_conf_band: t.post_b.ai_conf_band || 'High',
+      ai_bucket: t.post_b.ai_bucket || `${verdictB} (${t.post_b.ai_conf_band || 'High'})`,
+      ai_score_shown: aiScoreB + '%',
+      fc_status: t.post_b.fc,
+      ground_truth: cb.ground_truth,
+      fc_text: (t.post_b.fc === 'Present') ? `${cb.fc_source}: ${isTrueB ? 'Verified Accurate / Confirmed' : 'Rated False / Misleading'}` : 'None on record',
+      cn_status: t.post_b.cn,
+      cn_stance: (t.post_b.cn === 'Present') ? (isTrueB ? 'Context Confirms Claim' : 'Context Refutes Claim') : 'None',
+      cn_text: (t.post_b.cn === 'Present') ? cb.cn_text : 'No notes submitted',
+      cn_communities: (t.post_b.cn === 'Present') ? cb.cn_communities : 'None',
+      upvotes_level: t.post_b.upvotes,
+      upvotes_shown: engB.upvotes,
+      comments_shown: engB.comments
+    }
+  };
+  if (false) var oldRendered = {
     post_a: {
       claim_id: t.post_a.claim_id,
       ai_bucket: t.post_a.ai_bucket,
@@ -2412,7 +2982,7 @@ function loadTask(idx) {
       fc_status: t.post_a.fc,
       fc_text: (t.post_a.fc === 'Present') ? `${ca.fc_source}: ${ca.fc_verdict}` : 'None',
       cn_status: t.post_a.cn,
-      cn_text: (t.post_a.cn === 'Present') ? ca.cn_text : 'None',
+      cn_text: (t.post_a.cn === 'Present') ? `Contributed by ${ca.cn_communities}` : 'None',
       upvotes_level: t.post_a.upvotes,
       upvotes_shown: engA.upvotes,
       comments_shown: engA.comments
@@ -2424,7 +2994,7 @@ function loadTask(idx) {
       fc_status: t.post_b.fc,
       fc_text: (t.post_b.fc === 'Present') ? `${cb.fc_source}: ${cb.fc_verdict}` : 'None',
       cn_status: t.post_b.cn,
-      cn_text: (t.post_b.cn === 'Present') ? cb.cn_text : 'None',
+      cn_text: (t.post_b.cn === 'Present') ? `Contributed by ${cb.cn_communities}` : 'None',
       upvotes_level: t.post_b.upvotes,
       upvotes_shown: engB.upvotes,
       comments_shown: engB.comments
@@ -2433,7 +3003,7 @@ function loadTask(idx) {
 
   const btnNext = document.getElementById('btn-next-task');
   if (btnNext) {
-    btnNext.textContent = (idx === 7) ? "Proceed to Feedback (Final Section) →" : `Next Task (${idx + 2} of 8) →`;
+    btnNext.textContent = (idx === 7) ? "Proceed to Final Section (Reflection Checks) →" : `Next Task (${idx + 2} of 8) →`;
   }
 }
 
@@ -2500,12 +3070,17 @@ function nextTask() {
     task_global_id: currentTask.task_id,
     block: assignedBlock,
     domain: currentTask.domain,
+    pair_type: currentTask.pair_type || ((CLAIMS[currentTask.post_a.claim_id].ground_truth === 'TRUE' ? 'T' : 'M') + '-' + (CLAIMS[currentTask.post_b.claim_id].ground_truth === 'TRUE' ? 'T' : 'M')),
+    post_a_ground_truth: CLAIMS[currentTask.post_a.claim_id].ground_truth,
+    post_b_ground_truth: CLAIMS[currentTask.post_b.claim_id].ground_truth,
     chosen_post: currentChoice,
     would_share_chosen: currentShareDecision,
     trust_in_chosen_post: currentConfidence,
     task_response_time_sec: taskDurationSec,
 
     post_a_claim_id: renA.claim_id || currentTask.post_a.claim_id,
+    post_a_ai_verdict: renA.ai_verdict || currentTask.post_a.ai_verdict || '',
+    post_a_ai_conf_band: renA.ai_conf_band || currentTask.post_a.ai_conf_band || '',
     post_a_ai_bucket: renA.ai_bucket || currentTask.post_a.ai_bucket,
     post_a_ai_score_shown: renA.ai_score_shown || (getConfidenceScore(currentTask.post_a.ai_bucket) + '%'),
     post_a_fc_status: renA.fc_status || currentTask.post_a.fc,
@@ -2516,6 +3091,8 @@ function nextTask() {
     post_a_comments_shown: renA.comments_shown || getEngagement(currentTask.post_a.upvotes).comments,
 
     post_b_claim_id: renB.claim_id || currentTask.post_b.claim_id,
+    post_b_ai_verdict: renB.ai_verdict || currentTask.post_b.ai_verdict || '',
+    post_b_ai_conf_band: renB.ai_conf_band || currentTask.post_b.ai_conf_band || '',
     post_b_ai_bucket: renB.ai_bucket || currentTask.post_b.ai_bucket,
     post_b_ai_score_shown: renB.ai_score_shown || (getConfidenceScore(currentTask.post_b.ai_bucket) + '%'),
     post_b_fc_status: renB.fc_status || currentTask.post_b.fc,
@@ -2534,8 +3111,10 @@ function nextTask() {
   } else {
     // Record Step 3 Duration
     step3DurationSec = Math.max(1, Math.round((Date.now() - step3StartTime) / 1000));
-    step4StartTime = Date.now();
-    gotoStep(4);
+    step2StartTime = Date.now();
+    gotoStep(2);
+    return;
+
   }
 }
 
@@ -2546,10 +3125,16 @@ function prevTask() {
 
 // SUBMISSION & GOOGLE SHEETS INTEGRATION
 async function submitPilotSurvey() {
-  const anaChecked = [];
-  document.querySelectorAll('#ana-group .chk-item input:checked').forEach(c => anaChecked.push(c.value));
-  responses.pilot_feedback.attribute_attendance = anaChecked;
-  responses.pilot_feedback.comments = document.getElementById('fb_comments').value.trim();
+  const c = responses.crt;
+  if (!c.crt_race || !c.crt_sheep || !c.crt_name) {
+    alert("Please answer all 3 reflection check questions before submitting.");
+    return;
+  }
+
+
+
+
+
 
   // Clean DCE choices array (strictly 8 items, no gaps or nulls)
   responses.dce_choices = (responses.dce_choices || []).filter(Boolean);
@@ -2562,14 +3147,29 @@ async function submitPilotSurvey() {
   }
 
   // Finalize Telemetry Timings
-  step4DurationSec = Math.max(1, Math.round((Date.now() - step4StartTime) / 1000));
-  totalSurveyDurationSec = step1DurationSec + step2DurationSec + step3DurationSec + step4DurationSec;
+  step2DurationSec = Math.max(1, Math.round((Date.now() - step2StartTime) / 1000));
+  const activeStart = step1StartTime || surveyStartTime;
+  const rawElapsed = Math.max(1, Math.round((Date.now() - activeStart) / 1000));
+  const sumSections = (step1DurationSec || 0) + (step2DurationSec || 0) + (step3DurationSec || 0);
+  totalSurveyDurationSec = (sumSections > 0 && Math.abs(rawElapsed - sumSections) > 40) ? sumSections : rawElapsed;
+
+  const sidEl = document.getElementById('final-session-id');
+  if (sidEl) sidEl.textContent = responses.session_id;
+  const blkEl = document.getElementById('final-block-display');
+  if (blkEl) blkEl.textContent = `Block ${assignedBlock} (8 Tasks Evaluated)`;
+  const durEl = document.getElementById('final-duration-display');
+  if (durEl) {
+    const mins = Math.floor(totalSurveyDurationSec / 60);
+    const secs = totalSurveyDurationSec % 60;
+    durEl.textContent = mins > 0 ? `${mins}m ${secs}s (${totalSurveyDurationSec}s)` : `${totalSurveyDurationSec} seconds`;
+  }
+  // totalSurveyDurationSec finalized above
 
   responses.timings = {
     time_step1_profile_sec: step1DurationSec,
     time_step2_crt_sec: step2DurationSec,
     time_step3_tasks_total_sec: step3DurationSec,
-    time_step4_feedback_sec: step4DurationSec,
+
     time_total_survey_sec: totalSurveyDurationSec
   };
 
@@ -2582,8 +3182,30 @@ async function submitPilotSurvey() {
     localStorage.setItem('iitm_pilot_last_payload', JSON.stringify(responses));
   } catch (e) {}
 
+  try {
+    sessionStorage.removeItem('iitm_session_id');
+    sessionStorage.removeItem('iitm_assigned_block');
+    sessionStorage.removeItem('iitm_block_locked');
+  } catch (e) {}
+
   // 1. Immediately transition to Step 5 (Zero latency!)
   gotoStep(5);
+
+  // 2. Prolific completion auto-redirect if participant arrived via Prolific
+  if (responses.prolific_pid) {
+    const redirectStatusEl = document.getElementById('prolific-auto-redirect-status');
+    const countdownEl = document.getElementById('prolific-countdown-sec');
+    if (redirectStatusEl) redirectStatusEl.style.display = 'block';
+    let countdown = 4;
+    const timer = setInterval(() => {
+      countdown--;
+      if (countdownEl) countdownEl.textContent = countdown;
+      if (countdown <= 0) {
+        clearInterval(timer);
+        window.location.href = "https://app.prolific.com/submissions/complete?cc=C1OECDK8";
+      }
+    }, 1000);
+  }
 
   // 2. Dispatch directly to Google Sheets Webhook in background
   if (typeof GOOGLE_APPS_SCRIPT_URL !== 'undefined' && GOOGLE_APPS_SCRIPT_URL) {
@@ -2642,6 +3264,16 @@ function copySessionId() {
 }
 
 
+function copyProlificCode() {
+  navigator.clipboard.writeText("C1OECDK8").then(() => {
+    const msg = document.getElementById('prolific-copy-msg');
+    if (msg) {
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+  });
+}
+
 function shareSurveyLink() {
   const url = window.location.href.split('?')[0];
   if (navigator.clipboard) {
@@ -2656,6 +3288,20 @@ function shareSurveyLink() {
     alert("Share this survey URL: " + url);
   }
 }
+
+// Clean DOM: Safely purge deprecated or duplicate sections
+(function cleanupDOMElements() {
+  const p5s = document.querySelectorAll('#pane-5');
+  if (p5s.length > 1) {
+    for (let i = 1; i < p5s.length; i++) {
+      p5s[i].remove();
+    }
+  }
+  const p2d = document.getElementById('pane-2-deprecated');
+  if (p2d) p2d.remove();
+  const p4 = document.getElementById('pane-4');
+  if (p4) p4.remove();
+})();
 
 // INITIALIZE ON LOAD
 initBlock();
